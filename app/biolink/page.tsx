@@ -325,111 +325,136 @@ export default function BiolinkPage() {
         <div className="biolink-micro-grid" />
       </div>
 
-      {/* 2. CAPA COM DR. RAIMUNDO E A CRIANÇA */}
-      <div className="cinematic-hero-cover relative w-full h-32 sm:h-40 md:h-44 overflow-hidden">
+      {/* 2. CAPA COM DR. RAIMUNDO E A CRIANÇA (DEGRADÊ CREME LUMINOSO) */}
+      <div className="cinematic-hero-cover relative w-full h-36 sm:h-44 md:h-48 overflow-hidden">
         <img
           src="/media/infantil.jpg"
           alt="Dr. Raimundo Aldemar acolhendo pequeno paciente"
-          className="cinematic-cover-img w-full h-full object-cover object-[center_24%] filter contrast-105 brightness-95"
+          className="cinematic-cover-img w-full h-full object-cover object-[center_22%]"
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(32, 24, 19, 0.05) 0%, rgba(32, 24, 19, 0.28) 45%, rgba(32, 24, 19, 0.85) 82%, #201813 100%)",
+              "linear-gradient(180deg, rgba(248, 245, 239, 0.04) 0%, rgba(248, 245, 239, 0.2) 48%, rgba(248, 245, 239, 0.88) 84%, #f8f5ef 100%)",
           }}
         />
 
-        {/* Botão Compartilhar (ícone discreto) */}
+        {/* Botão Compartilhar (ícone claro discreto) */}
         <button
           type="button"
           onClick={handleShare}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-[#f8f5ef] border border-[#c1a586]/35 text-[11px] backdrop-blur-md transition-all cursor-pointer shadow-md"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#fffefa]/90 hover:bg-[#fffefa] text-[#35291f] border border-[#dfd3c2] text-[11px] backdrop-blur-md transition-all cursor-pointer shadow-sm"
           title="Compartilhar ou copiar link"
           aria-label="Compartilhar link do Dr. Raimundo Aldemar"
         >
           {copied ? (
             <>
-              <Check size={13} className="text-[#25D366]" />
-              <span className="text-[#25D366] font-medium">Copiado</span>
+              <Check size={13} className="text-[#1f9d55]" />
+              <span className="text-[#1f9d55] font-semibold">Copiado</span>
             </>
           ) : (
-            <Share2 size={14} className="text-[#dec9ad]" />
+            <Share2 size={14} className="text-[#35291f]" />
           )}
         </button>
       </div>
 
-      {/* 3. CONTEÚDO MINIMALISTA DO BIOLINK */}
+      {/* 3. CONTEÚDO MINIMALISTA CLARO DO BIOLINK */}
       <main className="w-full max-w-[560px] mx-auto px-4 pb-8 z-10 flex-1 flex flex-col gap-3">
         {/* IDENTIDADE CLEAN */}
         <section className="w-full flex flex-col items-center text-center mb-1">
-          <div className="profile-avatar-wrap -mt-12 sm:-mt-14 mb-2 z-20">
+          <div className="profile-avatar-wrap -mt-10 sm:-mt-12 mb-2 z-20">
             <a
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block transition-transform duration-300 hover:scale-[1.02]"
+              className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#fffefa]/95 border border-[#e5dac9] shadow-[0_10px_28px_rgba(53,41,31,0.1)] backdrop-blur-md transition-transform duration-300 hover:scale-[1.02]"
               aria-label="Instagram @raimundo.otorrino"
             >
               <img
-                src="/media/perfil-instagram-corrigido.png"
-                alt="Dr. Raimundo Aldemar — @raimundo.otorrino"
-                className="w-[185px] sm:w-[215px] h-auto object-contain block filter drop-shadow-[0_6px_20px_rgba(0,0,0,0.7)]"
-                width="900"
-                height="300"
+                src="/media/dr-raimundo-consultorio.jpg"
+                alt="Dr. Raimundo Aldemar"
+                className="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover object-[50%_18%] border-2 border-[#fffefa] ring-1 ring-[#d5c2aa] shrink-0"
+                width="52"
+                height="52"
               />
+              <div className="text-left pr-1.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-heading text-[15px] sm:text-[16px] font-bold text-[#281e17] leading-tight">
+                    Dr. Raimundo Aldemar
+                  </span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#1d9bf0"
+                    aria-label="Perfil verificado"
+                    className="shrink-0"
+                  >
+                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z" />
+                  </svg>
+                </div>
+                <span className="text-[12px] text-[#74685d] block leading-tight mt-0.5">
+                  @raimundo.otorrino
+                </span>
+              </div>
             </a>
           </div>
 
-          <p className="profile-meta-item text-[11px] sm:text-[12px] tracking-[0.04em] text-[#dec9ad]">
+          <p className="profile-meta-item text-[11.5px] sm:text-[12px] tracking-[0.04em] text-[#8c7256] font-medium">
             Otorrinolaringologista · CRM-DF 20094 · RQE 13936
           </p>
         </section>
 
-        {/* AS 3 UNIDADES DE ATENDIMENTO (CLEAN E DIRETO) */}
+        {/* AS 3 UNIDADES DE ATENDIMENTO (CLEAN, CLARAS E SEM POLUIÇÃO NO FUNDO) */}
         <section id="unidades" className="flex flex-col gap-2.5">
           {clinics.map((clinic) => (
             <article
               key={clinic.id}
-              className={`cinematic-clinic-card clinic-card-bg clinic-card-minimal ${
+              className={`cinematic-clinic-card clinic-card-light ${
                 clinic.featured ? "featured" : ""
               }`}
             >
-              <div
-                className="clinic-card-bg-photo"
-                style={{ backgroundImage: `url('${clinic.image}')` }}
-              />
-              <div className="clinic-card-bg-shade" />
-
-              <div className="flex items-center justify-between gap-2 mb-2.5">
-                <div className="min-w-0">
-                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#dec9ad] block leading-none mb-1">
-                    {clinic.region}
-                  </span>
-                  <h2 className="clinic-card-title truncate">
-                    {clinic.name}
-                  </h2>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={clinic.image}
+                    alt={clinic.name}
+                    className="clinic-card-thumb"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                  />
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8c7256] block leading-none mb-1">
+                      {clinic.region}
+                    </span>
+                    <h2 className="clinic-card-title truncate">
+                      {clinic.name}
+                    </h2>
+                    <span className="text-[11px] text-[#74685d] block truncate mt-0.5">
+                      {clinic.badge} · {clinic.convenios.length} convênios
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px] text-[#dec9ad] shrink-0">
-                  <a
-                    href={clinic.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 border border-[#c1a586]/35 text-[#dec9ad] hover:text-white transition-colors"
-                    title={`Abrir mapa — ${clinic.name}`}
-                    aria-label={`Abrir mapa — ${clinic.name}`}
-                  >
-                    <MapPin size={14} />
-                  </a>
-                </div>
+                <a
+                  href={clinic.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#f3ece1] hover:bg-[#35291f] border border-[#dfd3c2] text-[#35291f] hover:text-[#fffefa] transition-colors shrink-0"
+                  title={`Abrir mapa — ${clinic.name}`}
+                  aria-label={`Abrir mapa — ${clinic.name}`}
+                >
+                  <MapPin size={14} />
+                </a>
               </div>
 
               <a
                 href={whatsappUrl(clinic.whatsapp, clinic.name)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button-whatsapp w-full !justify-between !min-h-[38px] !text-[12.5px] !py-1.5 !px-4 shadow-sm"
+                className="button button-whatsapp w-full !justify-between !min-h-[38px] !text-[12.5px] !py-1.5 !px-4"
               >
                 <span className="flex items-center gap-2">
                   <MessageCircle size={15} className="fill-white/20" />
@@ -445,40 +470,34 @@ export default function BiolinkPage() {
         <button
           type="button"
           onClick={() => setConveniosModalOpen(true)}
-          className="official-link-card official-card px-4 py-3 flex items-center justify-between group transition-all w-full text-left cursor-pointer border-[#c1a586]/45"
+          className="official-link-card official-card px-4 py-3 flex items-center justify-between group transition-all w-full text-left cursor-pointer"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-[#c1a586]/15 border border-[#c1a586]/45 flex items-center justify-center text-[#dec9ad] shrink-0">
-              <ShieldCheck size={16} />
+            <div className="w-9 h-9 rounded-full bg-[#f3ece1] border border-[#dfd3c2] flex items-center justify-center text-[#80664b] shrink-0">
+              <ShieldCheck size={17} />
             </div>
             <div className="min-w-0">
-              <span className="biolink-action-title text-[#f8f5ef] group-hover:text-[#dec9ad] transition-colors block truncate">
+              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors block truncate">
                 Consultar Convênios Atendidos
               </span>
-              <span className="text-[11px] text-[#dec9ad] block truncate">
+              <span className="text-[11px] text-[#74685d] block truncate">
                 {unifiedConvenios.length} planos · Busque seu plano nas 3 unidades
               </span>
             </div>
           </div>
           <ArrowUpRight
             size={15}
-            className="text-[#c1a586] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-2"
+            className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-2"
           />
         </button>
 
-        {/* CANAL DIRETO DE CIRURGIAS (MESMO EFEITO EDITORIAL COM FOTO AMBIENT + THUMBNAIL) */}
+        {/* CANAL DIRETO DE CIRURGIAS (CLARO E LIMPO) */}
         <a
           href={surgeryWhatsapp()}
           target="_blank"
           rel="noopener noreferrer"
           className="official-link-card biolink-surgery-card group"
         >
-          <div
-            className="biolink-surgery-bg"
-            style={{ backgroundImage: "url('/media/cirurgia.jpg')" }}
-            aria-hidden="true"
-          />
-          <div className="biolink-surgery-shade" aria-hidden="true" />
           <img
             src="/media/cirurgia.jpg"
             alt="Agendar Cirurgia · Consultar Valores"
@@ -488,7 +507,7 @@ export default function BiolinkPage() {
             loading="lazy"
           />
           <div className="biolink-surgery-info">
-            <strong className="biolink-action-title text-[#f8f5ef] group-hover:text-[#dec9ad] transition-colors">
+            <strong className="biolink-action-title">
               Agendar Cirurgia · Valores
             </strong>
             <span>Criança e Adulto · WhatsApp</span>
@@ -506,16 +525,16 @@ export default function BiolinkPage() {
             className="official-link-card official-card px-3.5 py-2.5 flex items-center justify-between group transition-all"
           >
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-white/10 border border-[#c1a586]/35 flex items-center justify-center text-[#c1a586] group-hover:bg-[#c1a586] group-hover:text-[#18120e] transition-all shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[#f3ece1] border border-[#dfd3c2] flex items-center justify-center text-[#35291f] group-hover:bg-[#35291f] group-hover:text-[#fffefa] transition-all shrink-0">
                 <Globe size={14} />
               </div>
-              <span className="biolink-action-title text-[#f8f5ef] group-hover:text-[#dec9ad] transition-colors truncate">
+              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors truncate">
                 Site Oficial
               </span>
             </div>
             <ArrowUpRight
               size={14}
-              className="text-[#c1a586] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
+              className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
             />
           </a>
 
@@ -535,28 +554,28 @@ export default function BiolinkPage() {
               >
                 <InstagramIcon size={16} />
               </div>
-              <span className="biolink-action-title text-[#f8f5ef] group-hover:text-[#dec9ad] transition-colors truncate">
+              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors truncate">
                 Instagram
               </span>
             </div>
             <ArrowUpRight
               size={14}
-              className="text-[#c1a586] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
+              className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
             />
           </a>
         </div>
       </main>
 
-      {/* 3. DEPOIMENTOS 3D DO GOOGLE INTEGRADOS AO CENÁRIO (SEM CARD EXTERNO) */}
+      {/* 3. DEPOIMENTOS HORIZONTAIS DO GOOGLE */}
       <TestimonialsSection variant="biolink" />
 
-      {/* MODAL UNIFICADO DE CONVÊNIOS (BUSCA + ABAS DAS 3 UNIDADES) */}
+      {/* MODAL UNIFICADO DE CONVÊNIOS (CLARO) */}
       <UnifiedConveniosModal
         open={conveniosModalOpen}
         onClose={() => setConveniosModalOpen(false)}
       />
 
-      {/* MINI MODAL DE COMPARTILHAMENTO (FALLBACK QUANDO NAVEGADOR NÃO SUPORTA WEB SHARE NATIVO) */}
+      {/* MINI MODAL DE COMPARTILHAMENTO (TEMA CLARO) */}
       {shareModalOpen &&
         typeof document !== "undefined" &&
         createPortal(
@@ -568,17 +587,17 @@ export default function BiolinkPage() {
             onClick={() => setShareModalOpen(false)}
           >
             <div
-              className="w-full max-w-[400px] bg-[#241b14] border border-[#dec9ad]/40 rounded-2xl p-5 text-[#f8f5ef] shadow-2xl"
+              className="w-full max-w-[400px] bg-[#f8f5ef] border border-[#dfd3c2] rounded-2xl p-5 text-[#35291f] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#c1a586] block mb-1">
+                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8c7256] block mb-1">
                     COMPARTILHAR
                   </span>
                   <h3
                     id="biolink-share-title"
-                    className="text-[17px] font-semibold text-[#f8f5ef] m-0"
+                    className="text-[17px] font-semibold text-[#281e17] m-0"
                   >
                     Enviar links do Dr. Raimundo
                   </h3>
@@ -613,17 +632,17 @@ export default function BiolinkPage() {
                 <button
                   type="button"
                   onClick={copyLinksUrl}
-                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-[#dec9ad]/30 text-[#f8f5ef] font-medium text-[13.5px] transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#fffefa] hover:bg-[#f3ece1] border border-[#dfd3c2] text-[#281e17] font-medium text-[13.5px] transition-colors cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     {copied ? (
-                      <Check size={17} className="text-[#25D366]" />
+                      <Check size={17} className="text-[#1f9d55]" />
                     ) : (
-                      <Copy size={16} className="text-[#dec9ad]" />
+                      <Copy size={16} className="text-[#80664b]" />
                     )}
                     {copied ? "Link copiado!" : "Copiar link"}
                   </span>
-                  <span className="text-[11px] text-[#dec9ad] truncate max-w-[165px]">
+                  <span className="text-[11px] text-[#74685d] truncate max-w-[165px]">
                     drraimundoaldemar.com.br/links
                   </span>
                 </button>
@@ -633,12 +652,12 @@ export default function BiolinkPage() {
           document.body
         )}
 
-      {/* 4. RODAPÉ COMPACTO */}
-      <footer className="cinematic-footer w-full border-t border-[rgba(193,165,134,0.18)] bg-[#18120e] py-3.5 px-4 sm:px-6 text-center flex flex-col items-center z-10">
-        <p className="text-[11.5px] text-[#ece3d9] font-medium">
+      {/* 4. RODAPÉ CLARO COMPACTO */}
+      <footer className="cinematic-footer w-full border-t border-[#e2d6c5] bg-[#f3ece1] py-3.5 px-4 sm:px-6 text-center flex flex-col items-center z-10">
+        <p className="text-[11.5px] text-[#281e17] font-medium">
           Dr. Raimundo Aldemar Silva Filho · Médico Otorrinolaringologista
         </p>
-        <p className="text-[10.5px] text-[#dec9ad]">
+        <p className="text-[10.5px] text-[#74685d]">
           CRM-DF 20094 · RQE 13936 · Brasília — DF
         </p>
       </footer>

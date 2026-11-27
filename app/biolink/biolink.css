@@ -1,29 +1,29 @@
-/* Scoped biolink theme styles */
+/* Scoped biolink light luminous cream theme (matches main site editorial palette) */
 .biolink-theme {
-  --background: #201813;
-  --foreground: #f8f5ef;
+  --background: #f8f5ef;
+  --foreground: #35291f;
   --cream: #f8f5ef;
   --paper: #fffefa;
-  --beige: #2a211a;
-  --card-bg: rgba(36, 28, 22, 0.88);
-  --card-bg-hover: rgba(46, 36, 28, 0.96);
-  --gold: #c1a586;
-  --gold-dark: #a0815e;
-  --gold-light: #dec9ad;
-  --gold-sand: #d5c1a8;
-  --gold-border: rgba(193, 165, 134, 0.35);
+  --beige: #ede6db;
+  --card-bg: #fffefa;
+  --card-bg-hover: #fffdf9;
+  --gold: #9a8064;
+  --gold-dark: #80664b;
+  --gold-light: #c1a586;
+  --gold-sand: #dfd3c2;
+  --gold-border: #e5dac9;
   --brown: #35291f;
-  --brown-hover: #48382b;
-  --brown-dark: #18120e;
-  --muted: #ece3d9;
-  --muted-light: #ccbeb0;
-  --border: rgba(193, 165, 134, 0.28);
-  --border-hover: rgba(193, 165, 134, 0.65);
-  --shadow-card: 0 10px 28px -6px rgba(18, 13, 9, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
-  --shadow-hover: 0 18px 40px -8px rgba(18, 13, 9, 0.75), 0 0 25px rgba(193, 165, 134, 0.25);
+  --brown-hover: #4d3b2d;
+  --brown-dark: #281e17;
+  --muted: #62574b;
+  --muted-light: #74685d;
+  --border: #e5dac9;
+  --border-hover: #b89c7d;
+  --shadow-card: 0 8px 24px -6px rgba(53, 41, 31, 0.08), 0 2px 6px rgba(53, 41, 31, 0.04);
+  --shadow-hover: 0 14px 32px -8px rgba(53, 41, 31, 0.14), 0 4px 10px rgba(53, 41, 31, 0.06);
 
-  background-color: #201813;
-  color: #f8f5ef;
+  background-color: #f8f5ef;
+  color: #35291f;
   min-height: 100vh;
   min-height: 100svh;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -34,8 +34,8 @@
 
 html:has(.biolink-theme),
 body:has(.biolink-theme) {
-  background-color: #201813 !important;
-  color: #f8f5ef !important;
+  background-color: #f8f5ef !important;
+  color: #35291f !important;
 }
 
 .biolink-theme h1,
@@ -44,8 +44,8 @@ body:has(.biolink-theme) {
 .biolink-theme .font-heading {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.035em;
-  font-weight: 500;
-  color: var(--cream);
+  font-weight: 600;
+  color: #281e17;
   margin: 0;
 }
 
@@ -53,8 +53,8 @@ body:has(.biolink-theme) {
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.04em;
-  color: var(--gold-light);
+  letter-spacing: -0.035em;
+  color: #80664b;
 }
 
 .biolink-theme .eyebrow {
@@ -62,7 +62,7 @@ body:has(.biolink-theme) {
   letter-spacing: 0.16em;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--gold-sand);
+  color: #8c7256;
 }
 
 /* SITE INTRO OVERLAY (Matches Home Page) */
@@ -161,7 +161,7 @@ body:has(.biolink-theme) {
   pointer-events: none;
 }
 
-/* PURE CSS LUXURY AMBIENT BACKGROUND (ZERO BACKGROUND IMAGES) */
+/* PURE CSS LIGHT AMBIENT BACKGROUND (ZERO BACKGROUND IMAGES) */
 .biolink-theme .cinematic-bg-container {
   position: fixed;
   inset: 0;
@@ -170,56 +170,64 @@ body:has(.biolink-theme) {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #1d1510 0%, #231912 42%, #19120e 100%);
+  background: linear-gradient(180deg, #fffdf9 0%, #f8f5ef 44%, #f1e9dc 100%);
 }
 
 .biolink-theme .biolink-ambient-glow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 42% at 50% 12%, rgba(222, 201, 173, 0.16) 0%, rgba(154, 128, 100, 0.05) 45%, transparent 74%),
-    radial-gradient(ellipse 75% 38% at 15% 58%, rgba(193, 165, 134, 0.09) 0%, transparent 70%),
-    radial-gradient(ellipse 80% 42% at 85% 84%, rgba(154, 128, 100, 0.12) 0%, transparent 72%);
+    radial-gradient(ellipse 90% 42% at 50% 8%, rgba(222, 201, 173, 0.34) 0%, rgba(193, 165, 134, 0.08) 48%, transparent 74%),
+    radial-gradient(ellipse 75% 38% at 15% 58%, rgba(222, 201, 173, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 42% at 85% 84%, rgba(193, 165, 134, 0.18) 0%, transparent 72%);
 }
 
 .biolink-theme .biolink-micro-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(222, 201, 173, 0.065) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(154, 128, 100, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 45%, #000 35%, transparent 100%);
 }
 
-/* OPTIMIZED COMPACT CLINIC CARDS */
-.biolink-theme .clinic-card-bg {
+/* CLEAN LIGHT CLINIC CARDS */
+.biolink-theme .clinic-card-light {
   position: relative;
-  overflow: hidden;
   border-radius: 16px;
-  border: 1px solid var(--border);
+  background: #fffefa;
+  border: 1px solid #e5dac9;
   box-shadow: var(--shadow-card);
-  transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-  background-color: #241c15;
-  isolation: isolate;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 235px;
-  padding: 16px 18px;
-  color: #f8f5ef;
+  gap: 11px;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.biolink-theme .clinic-card-bg.clinic-card-minimal {
-  height: 114px;
-  min-height: 114px;
-  padding: 13px 15px;
+.biolink-theme .clinic-card-light:hover {
+  transform: translateY(-2px);
+  border-color: #b89c7d;
+  box-shadow: var(--shadow-hover);
+}
+.biolink-theme .clinic-card-light.featured {
+  border-color: #d4bfa4;
+  box-shadow: 0 10px 28px -6px rgba(154, 128, 100, 0.18), 0 2px 6px rgba(53, 41, 31, 0.05);
+}
+.biolink-theme .clinic-card-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  object-fit: cover;
+  border: 1px solid #e5dac9;
+  flex-shrink: 0;
 }
 .biolink-theme .clinic-card-title {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px !important;
+  font-size: 15.5px !important;
   font-weight: 600;
   line-height: 1.2 !important;
   letter-spacing: -0.02em;
-  color: #f8f5ef;
+  color: #281e17;
   margin: 0;
 }
 .biolink-theme .biolink-action-title {
@@ -230,188 +238,52 @@ body:has(.biolink-theme) {
   letter-spacing: -0.015em;
 }
 
-.biolink-theme .clinic-card-bg:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-hover);
-}
-
-.biolink-theme .clinic-card-bg-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: -2;
-  transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1);
-  opacity: 1;
-}
-
-.biolink-theme .clinic-card-bg:hover .clinic-card-bg-photo {
-  transform: scale(1.04);
-}
-
-.biolink-theme .clinic-card-bg-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(30, 24, 19, 0.90) 0%,
-    rgba(34, 27, 21, 0.50) 30%,
-    rgba(34, 27, 21, 0.85) 65%,
-    rgba(26, 20, 15, 0.98) 100%
-  );
-  pointer-events: none;
-}
-
-.biolink-theme .clinic-card-bg.featured {
-  border-color: rgba(193, 165, 134, 0.7);
-  box-shadow: 0 14px 36px -6px rgba(18, 13, 9, 0.65), 0 0 20px rgba(193, 165, 134, 0.22);
-  position: relative;
-}
-
-.biolink-theme .clinic-card-bg.featured::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 17px;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(222, 201, 173, 0.6), transparent 50%, rgba(193, 165, 134, 0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: featuredGlow 3.5s ease-in-out infinite alternate;
-}
-
-@keyframes featuredGlow {
-  0% { opacity: 0.45; }
-  100% { opacity: 0.9; }
-}
-
-/* OPTIMIZED COMPACT SURGICAL CARD */
-.biolink-theme .surgical-card-bg {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  isolation: isolate;
-  background-color: #241c15;
-  transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-  padding: 18px 22px;
-  color: #f8f5ef;
-}
-
-.biolink-theme .surgical-card-bg:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-hover);
-}
-
-.biolink-theme .surgical-card-bg-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: 70% 35%;
-  background-repeat: no-repeat;
-  z-index: -2;
-  transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1);
-  opacity: 1;
-}
-
-.biolink-theme .surgical-card-bg:hover .surgical-card-bg-photo {
-  transform: scale(1.03);
-}
-
-.biolink-theme .surgical-card-bg-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    rgba(32, 27, 22, 0.95) 0%,
-    rgba(35, 29, 22, 0.82) 42%,
-    rgba(32, 27, 22, 0.2) 85%
-  );
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-  .biolink-theme .surgical-card-bg-shade {
-    background: linear-gradient(
-      0deg,
-      rgba(30, 24, 19, 0.98) 0%,
-      rgba(34, 27, 21, 0.88) 45%,
-      rgba(32, 27, 22, 0.3) 100%
-    );
-  }
-  .biolink-theme .clinic-card-bg {
-    min-height: 185px;
-    padding: 14px 15px;
-  }
-  .biolink-theme .clinic-card-bg.clinic-card-minimal {
-    height: 112px;
-    min-height: 112px;
-    padding: 13px 14px;
-  }
-  .biolink-theme .surgical-card-bg {
-    padding: 16px 16px;
-  }
-}
-
-/* ENHANCED LUXURY BUTTONS */
+/* BUTTONS */
 .biolink-theme .button {
   display: inline-flex;
   gap: 10px;
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  background: var(--cream);
-  border: 1px solid var(--cream);
-  color: #241c16;
+  background: #35291f;
+  border: 1px solid #35291f;
+  color: #fffefa;
   padding: 9px 18px;
   border-radius: 100px;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.28s cubic-bezier(0.2, 0, 0.2, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+  box-shadow: 0 6px 18px rgba(53, 41, 31, 0.16);
   cursor: pointer;
   position: relative;
   overflow: hidden;
 }
 
 .biolink-theme .button:hover {
-  background: #ffffff;
-  color: #241c16;
+  background: #4e3b2d;
+  border-color: #4e3b2d;
+  color: #fffefa;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(53, 41, 31, 0.22);
 }
 
 .biolink-theme .button-whatsapp {
   background: linear-gradient(135deg, #25D366 0%, #1a9e4b 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
-  box-shadow: 0 5px 18px rgba(37, 211, 102, 0.32) !important;
+  box-shadow: 0 5px 16px rgba(37, 211, 102, 0.24) !important;
   font-weight: 600;
 }
 
 .biolink-theme .button-whatsapp:hover {
-  background: linear-gradient(135deg, #28e871 0%, #1fb054 100%) !important;
+  background: linear-gradient(135deg, #28e06d 0%, #1fb054 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.48) !important;
-  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34) !important;
+  transform: translateY(-1.5px);
 }
 
-/* Shimmer highlight sweeping across buttons */
-.biolink-theme .button-whatsapp::before,
-.biolink-theme .button-gold::before {
+.biolink-theme .button-whatsapp::before {
   content: '';
   position: absolute;
   top: 0;
@@ -429,91 +301,51 @@ body:has(.biolink-theme) {
   100% { left: 200%; }
 }
 
-.biolink-theme .button-gold {
-  background: linear-gradient(135deg, #c1a586 0%, #8f6f4c 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  box-shadow: 0 5px 18px rgba(193, 165, 134, 0.32) !important;
-}
-
-.biolink-theme .button-gold:hover {
-  background: linear-gradient(135deg, #dec9ad 0%, #9e7a53 100%) !important;
-  color: #140e0a !important;
-  box-shadow: 0 8px 24px rgba(193, 165, 134, 0.45) !important;
-  transform: translateY(-2px);
-}
-
 /* CARDS & PILLS */
 .biolink-theme .official-card {
-  background: rgba(36, 28, 22, 0.85);
-  border: 1px solid rgba(193, 165, 134, 0.25);
-  border-radius: 14px;
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  background: #fffefa;
+  border: 1px solid #e5dac9;
+  border-radius: 15px;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-card);
 }
 
 .biolink-theme .official-card:hover {
-  transform: translateY(-2.5px);
-  border-color: rgba(193, 165, 134, 0.6);
-  background: rgba(46, 36, 28, 0.95);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+  border-color: #b89c7d;
+  box-shadow: var(--shadow-hover);
 }
 
-/* SURGERY DIRECT CARD WITH AMBIENT PHOTO + THUMBNAIL EFFECT */
+/* CLEAN LIGHT SURGERY DIRECT CARD */
 .biolink-theme .biolink-surgery-card {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  background: #1c140f;
-  border: 1px solid rgba(222, 201, 173, 0.48);
+  background: #f3ece1;
+  border: 1px solid #d6c3aa;
   box-shadow: var(--shadow-card);
-  transition: transform 0.3s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 .biolink-theme .biolink-surgery-card:hover {
-  transform: translateY(-2.5px);
-  border-color: #dec9ad;
+  transform: translateY(-2px);
+  background: #ede3d4;
+  border-color: #b89c7d;
   box-shadow: var(--shadow-hover);
-}
-.biolink-theme .biolink-surgery-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: right 35%;
-  opacity: 0.78;
-  z-index: -2;
-  transition: transform 0.55s ease, opacity 0.3s ease;
-}
-.biolink-theme .biolink-surgery-card:hover .biolink-surgery-bg {
-  transform: scale(1.05);
-  opacity: 0.9;
-}
-.biolink-theme .biolink-surgery-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    rgba(26, 19, 14, 0.88) 0%,
-    rgba(26, 19, 14, 0.58) 54%,
-    rgba(26, 19, 14, 0.14) 100%
-  );
 }
 .biolink-theme .biolink-surgery-thumb {
   width: 48px;
   height: 48px;
   border-radius: 10px;
   object-fit: cover;
-  border: 1px solid rgba(222, 201, 173, 0.45);
+  object-position: center top;
+  border: 1px solid #d9c8b1;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 .biolink-theme .biolink-surgery-info {
   flex: 1;
@@ -524,33 +356,33 @@ body:has(.biolink-theme) {
 }
 .biolink-theme .biolink-surgery-info strong {
   display: block;
+  color: #281e17;
 }
 .biolink-theme .biolink-surgery-info span {
   display: block;
   font-size: 11.5px;
-  color: #dec9ad;
+  color: #6b5f52;
   line-height: 1.3;
 }
 .biolink-theme .biolink-surgery-action {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #dec9ad;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(222, 201, 173, 0.32);
-  padding: 7px 10px;
+  color: #35291f;
+  background: #fffefa;
+  border: 1px solid #dfd3c2;
+  padding: 7px 11px;
   border-radius: 100px;
   flex-shrink: 0;
-  backdrop-filter: blur(6px);
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .biolink-theme .biolink-surgery-card:hover .biolink-surgery-action {
-  background: rgba(222, 201, 173, 0.2);
-  border-color: #dec9ad;
-  color: #fffefa;
+  background: #1f9d55;
+  border-color: #1f9d55;
+  color: #ffffff;
 }
 
-/* DARK 3D GOOGLE REVIEWS INTEGRATED INTO BIOLINK SCENARIO (NO OUTER CARD) */
+/* LIGHT GOOGLE REVIEWS INTEGRATED INTO BIOLINK */
 .biolink-theme .testimonials-section-biolink {
   background: transparent;
   border: 0;
@@ -562,45 +394,6 @@ body:has(.biolink-theme) {
   font-size: 20px !important;
   line-height: 1.18 !important;
   letter-spacing: -0.03em;
-  color: #f8f5ef;
+  color: #281e17;
   margin: 0;
-}
-.biolink-theme .testimonials-3d-stage-biolink {
-  background: transparent;
-  border: 0;
-}
-.biolink-theme .testimonial-card-biolink {
-  background: rgba(34, 26, 20, 0.92);
-  border-color: rgba(193, 165, 134, 0.28);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-.biolink-theme .testimonial-card-biolink:hover {
-  border-color: rgba(222, 201, 173, 0.6);
-  background: rgba(46, 35, 27, 0.96);
-}
-.biolink-theme .testimonial-card-biolink .testimonial-author {
-  color: #f8f5ef;
-}
-.biolink-theme .testimonial-card-biolink .testimonial-tag {
-  color: #c1a586;
-}
-.biolink-theme .testimonial-card-biolink .testimonial-body {
-  color: #e6dcd0;
-}
-.biolink-theme .testimonial-card-biolink .testimonial-avatar {
-  background: rgba(193, 165, 134, 0.18);
-  border-color: rgba(193, 165, 134, 0.4);
-  color: #dec9ad;
-}
-.biolink-theme .testimonials-biolink-fade-top {
-  background: linear-gradient(180deg, #201813 0%, transparent 100%);
-}
-.biolink-theme .testimonials-biolink-fade-bottom {
-  background: linear-gradient(0deg, #201813 0%, transparent 100%);
-}
-.biolink-theme .testimonials-biolink-fade-left {
-  background: linear-gradient(90deg, #201813 0%, transparent 100%);
-}
-.biolink-theme .testimonials-biolink-fade-right {
-  background: linear-gradient(270deg, #201813 0%, transparent 100%);
 }

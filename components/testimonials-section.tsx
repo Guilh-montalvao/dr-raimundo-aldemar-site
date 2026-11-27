@@ -144,21 +144,27 @@ function renderHighlightedBody(text: string, dark = false) {
 function ReviewSlideCard({
   review,
   dark = false,
+  compact = false,
 }: {
   review: Review;
   dark?: boolean;
+  compact?: boolean;
 }) {
   return (
     <figure
       className={cn(
         "testimonial-card testimonial-slide-card relative overflow-hidden rounded-2xl border transition-colors w-full",
-        dark ? "testimonial-card-biolink p-5 sm:p-6" : "p-6 sm:p-8"
+        dark
+          ? "testimonial-card-biolink p-5 sm:p-6"
+          : compact
+            ? "p-5 sm:p-6"
+            : "p-6 sm:p-8"
       )}
     >
       <div
         className={cn(
           "flex flex-col gap-5",
-          review.photo && !dark && "md:flex-row md:items-center md:gap-7"
+          review.photo && !dark && !compact && "md:flex-row md:items-center md:gap-7"
         )}
       >
         <div className="flex-1 min-w-0">
@@ -219,7 +225,9 @@ function ReviewSlideCard({
               "overflow-hidden rounded-xl border shrink-0",
               dark
                 ? "border-[#c1a586]/30 w-full h-48"
-                : "border-[#dfd3c2] w-full h-52 md:w-[215px] md:h-[215px]"
+                : compact
+                  ? "border-[#dfd3c2] w-full h-48"
+                  : "border-[#dfd3c2] w-full h-52 md:w-[215px] md:h-[215px]"
             )}
           >
             <img
@@ -235,7 +243,13 @@ function ReviewSlideCard({
   );
 }
 
-function HorizontalReviewCarousel({ dark = false }: { dark?: boolean }) {
+function HorizontalReviewCarousel({
+  dark = false,
+  compact = false,
+}: {
+  dark?: boolean;
+  compact?: boolean;
+}) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [viewportHeight, setViewportHeight] = useState<number | undefined>(
@@ -304,7 +318,7 @@ function HorizontalReviewCarousel({ dark = false }: { dark?: boolean }) {
     <div
       className={cn(
         "testimonial-carousel-shell w-full mx-auto",
-        dark ? "max-w-[560px] px-4" : "max-w-[820px]"
+        dark || compact ? "max-w-[560px] px-4" : "max-w-[820px]"
       )}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -332,7 +346,7 @@ function HorizontalReviewCarousel({ dark = false }: { dark?: boolean }) {
               className="w-full shrink-0 px-0.5"
               aria-hidden={idx !== activeIdx}
             >
-              <ReviewSlideCard review={review} dark={dark} />
+              <ReviewSlideCard review={review} dark={dark} compact={compact} />
             </div>
           ))}
         </div>
@@ -421,23 +435,23 @@ export function TestimonialsSection({
                 <Star key={idx} size={12} fill="#d49b27" color="#d49b27" />
               ))}
             </div>
-            <span className="text-[11px] text-[#dec9ad] font-medium">5,0</span>
+            <span className="text-[11px] text-[#80664b] font-semibold">5,0</span>
           </div>
         </div>
 
-        <HorizontalReviewCarousel dark />
+        <HorizontalReviewCarousel compact />
 
         <div className="w-full max-w-[560px] mx-auto px-4 mt-5 flex flex-col items-center gap-2.5 text-center">
           <a
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="button button-gold !min-h-[40px] !py-2 !px-5 !text-[12.5px] w-full sm:w-auto"
+            className="button !min-h-[42px] !py-2 !px-5 !text-[12.5px] w-full sm:w-auto"
           >
             <span className="inline-flex items-center gap-2">
               <span className="inline-flex items-center gap-0.5" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, idx) => (
-                  <Star key={idx} size={11} fill="#fffefa" color="#fffefa" />
+                  <Star key={idx} size={11} fill="#d49b27" color="#d49b27" />
                 ))}
               </span>
               Avaliar no Google

@@ -1,29 +1,23 @@
-/* Scoped biolink clean editorial cream theme (matches main site visual identity) */
+/* Scoped biolink sophisticated off-white (#FAF9F6) & neutral charcoal theme */
 .biolink-theme {
-  --background: #f8f5ef;
-  --foreground: #35291f;
-  --cream: #f8f5ef;
-  --paper: #fffefa;
-  --beige: #ede6db;
-  --card-bg: #fffefa;
-  --card-bg-hover: #fffdf9;
-  --gold: #9a8064;
-  --gold-dark: #80664b;
-  --gold-light: #c1a586;
-  --gold-sand: #dfd3c2;
-  --gold-border: #e5dac9;
-  --brown: #35291f;
-  --brown-hover: #4d3b2d;
-  --brown-dark: #281e17;
-  --muted: #62574b;
-  --muted-light: #74685d;
-  --border: #e5dac9;
-  --border-hover: #b89c7d;
-  --shadow-card: 0 4px 16px -4px rgba(53, 41, 31, 0.06), 0 1px 3px rgba(53, 41, 31, 0.03);
-  --shadow-hover: 0 10px 24px -6px rgba(53, 41, 31, 0.11), 0 2px 6px rgba(53, 41, 31, 0.05);
+  --background: #FAF9F6;
+  --foreground: #1F2328;
+  --cream: #FAF9F6;
+  --paper: #FFFFFF;
+  --beige: #F2F1ED;
+  --card-bg: #FFFFFF;
+  --card-bg-hover: #FFFFFF;
+  --ink: #1F2328;
+  --ink-secondary: #4B525A;
+  --muted: #666E76;
+  --muted-light: #767E86;
+  --border: #E5E3DD;
+  --border-hover: #C8C5BC;
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-hover: 0 3px 10px rgba(17, 24, 39, 0.06);
 
-  background-color: #f8f5ef;
-  color: #35291f;
+  background-color: #FAF9F6;
+  color: #1F2328;
   min-height: 100vh;
   min-height: 100svh;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -34,8 +28,8 @@
 
 html:has(.biolink-theme),
 body:has(.biolink-theme) {
-  background-color: #f8f5ef !important;
-  color: #35291f !important;
+  background-color: #FAF9F6 !important;
+  color: #1F2328 !important;
 }
 
 .biolink-theme h1,
@@ -43,9 +37,9 @@ body:has(.biolink-theme) {
 .biolink-theme h3,
 .biolink-theme .font-heading {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   font-weight: 600;
-  color: #281e17;
+  color: #1F2328;
   margin: 0;
 }
 
@@ -53,24 +47,24 @@ body:has(.biolink-theme) {
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.035em;
-  color: #80664b;
+  letter-spacing: -0.03em;
+  color: #4B525A;
 }
 
 .biolink-theme .eyebrow {
   font-size: 11px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   font-weight: 600;
   text-transform: uppercase;
-  color: #8c7256;
+  color: #666E76;
 }
 
-/* SITE INTRO OVERLAY (Matches Home Page) */
+/* SITE INTRO OVERLAY (Off-White #FAF9F6) */
 .biolink-theme .site-intro {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #f4ebe0;
+  background: #FAF9F6;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -83,7 +77,7 @@ body:has(.biolink-theme) {
 .biolink-theme .intro-bg-photo {
   position: absolute;
   inset: 0;
-  background: #f4ebe0 url('/media/intro-bg.png') right center / cover no-repeat;
+  background: #FAF9F6 url('/media/intro-bg.png') right center / cover no-repeat;
   opacity: 0;
   transform: scale(1.08);
   will-change: transform, opacity;
@@ -92,7 +86,7 @@ body:has(.biolink-theme) {
 .biolink-theme .intro-bg-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(248, 245, 239, 0.94) 0%, rgba(248, 245, 239, 0.82) 38%, rgba(248, 245, 239, 0.15) 68%, rgba(248, 245, 239, 0) 100%);
+  background: linear-gradient(90deg, rgba(250, 249, 246, 0.96) 0%, rgba(250, 249, 246, 0.86) 38%, rgba(250, 249, 246, 0.18) 68%, rgba(250, 249, 246, 0) 100%);
   z-index: -1;
 }
 .biolink-theme .intro-content {
@@ -106,10 +100,9 @@ body:has(.biolink-theme) {
   max-width: 540px;
 }
 .biolink-theme .intro-logo {
-  width: clamp(310px, 46vw, 500px);
+  width: clamp(270px, 42vw, 440px);
   height: auto;
   display: block;
-  filter: drop-shadow(0 8px 24px rgba(53, 41, 31, 0.06));
   opacity: 0;
   transform: translateY(18px) scale(0.95);
   will-change: opacity, transform;
@@ -124,17 +117,17 @@ body:has(.biolink-theme) {
     background-position: 72% top;
   }
   .biolink-theme .intro-bg-shade {
-    background: linear-gradient(0deg, rgba(248, 245, 239, 0.92) 0%, rgba(248, 245, 239, 0.58) 20%, rgba(248, 245, 239, 0.05) 44%, rgba(248, 245, 239, 0) 100%);
+    background: linear-gradient(0deg, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0.62) 20%, rgba(250, 249, 246, 0.05) 44%, rgba(250, 249, 246, 0) 100%);
   }
   .biolink-theme .intro-logo {
-    width: clamp(275px, 78vw, 345px);
+    width: clamp(230px, 68vw, 300px);
   }
 }
 .biolink-theme .intro-divider {
-  width: 52px;
+  width: 48px;
   height: 1.5px;
-  background: #c1a586;
-  margin: 24px 0 16px;
+  background: #C8C5BC;
+  margin: 20px 0 14px;
   transform-origin: center;
   opacity: 0;
   transform: scaleX(0);
@@ -142,9 +135,9 @@ body:has(.biolink-theme) {
 }
 .biolink-theme .intro-subtitle {
   font-size: 11px;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   font-weight: 500;
-  color: #74685d;
+  color: #666E76;
   text-transform: uppercase;
   opacity: 0;
   transform: translateY(8px);
@@ -155,13 +148,13 @@ body:has(.biolink-theme) {
   bottom: 24px;
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #a5978a;
+  color: #8C939B;
   opacity: 0;
   transition: opacity 0.4s;
   pointer-events: none;
 }
 
-/* PURE CSS LIGHT AMBIENT BACKGROUND (ORIGINAL CREAM PALETTE) */
+/* CLEAN OFF-WHITE BACKGROUND (#FAF9F6) */
 .biolink-theme .cinematic-bg-container {
   position: fixed;
   inset: 0;
@@ -170,224 +163,249 @@ body:has(.biolink-theme) {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #fffdf9 0%, #f8f5ef 44%, #f1e9dc 100%);
+  background: #FAF9F6;
 }
 
-.biolink-theme .biolink-ambient-glow {
+/* SMOOTH COVER SLIDESHOW */
+.biolink-theme .biolink-cover-slide {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 90% 42% at 50% 8%, rgba(222, 201, 173, 0.28) 0%, rgba(193, 165, 134, 0.06) 48%, transparent 74%),
-    radial-gradient(ellipse 75% 38% at 15% 58%, rgba(222, 201, 173, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 80% 42% at 85% 84%, rgba(193, 165, 134, 0.15) 0%, transparent 72%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.9s ease, transform 4.5s ease;
+  will-change: opacity, transform;
+}
+.biolink-theme .biolink-cover-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
-/* DOCTOR BRAND LOGO */
+/* DOCTOR BRAND LOGO (~20% smaller, compact spacing) */
 .biolink-theme .biolink-brand-logo {
-  width: clamp(215px, 62vw, 275px);
+  width: clamp(168px, 48vw, 215px);
   height: auto;
   display: block;
-  margin: 0 auto 10px;
+  margin: 0 auto 4px;
+}
+
+/* SUBTLE NEUTRAL HIGHLIGHT */
+.biolink-theme .editorial-mark {
+  background-image: linear-gradient(120deg, rgba(226, 224, 218, 0.75) 0%, rgba(236, 234, 229, 0.85) 100%);
+  color: #1F2328;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 /* SECTION HEADING (overrides global h2 clamp) */
 .biolink-theme .biolink-section-heading {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15.5px !important;
+  font-size: 14px !important;
   line-height: 1.25 !important;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #281e17;
+  letter-spacing: -0.015em;
+  color: #1F2328;
   text-align: center;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
 }
 
-/* PROFILE CTA BUTTON ("Conheça o Dr. Raimundo") */
+/* PROFILE CTA BUTTON ("Conheça o Dr. Raimundo") — Neutral, No Brown */
 .biolink-theme .biolink-about-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  padding: 8px 16px;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 6px 14px;
   border-radius: 100px;
-  background: #fffefa;
-  border: 1px solid #d5c2aa;
-  color: #35291f;
+  background: #FFFFFF;
+  border: 1px solid #DCDAD3;
+  color: #1F2328;
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  box-shadow: 0 3px 10px rgba(53, 41, 31, 0.06);
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .biolink-theme .biolink-about-btn:hover {
-  background: #35291f;
-  border-color: #35291f;
-  color: #fffefa;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(53, 41, 31, 0.16);
+  background: #1F2328;
+  border-color: #1F2328;
+  color: #FFFFFF;
 }
 
-/* ULTRA-CLEAN CLINIC ROWS */
+/* COMPACT CLINIC ROWS */
 .biolink-theme .clinic-row-clean {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 11px 12px 11px 16px;
-  border-radius: 14px;
-  background: #fffefa;
-  border: 1px solid #e5dac9;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E5E3DD;
   box-shadow: var(--shadow-card);
   text-decoration: none;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 .biolink-theme .clinic-row-clean:hover {
-  transform: translateY(-1.5px);
-  border-color: #b89c7d;
-  background: #ffffff;
-  box-shadow: var(--shadow-hover);
+  border-color: #C8C5BC;
+  background: #FFFFFF;
 }
 .biolink-theme .clinic-row-name {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #281e17;
-}
-.biolink-theme .clinic-row-whatsapp-pill {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 13px;
-  border-radius: 100px;
-  background: linear-gradient(135deg, #25D366 0%, #1a9e4b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.26);
-  flex-shrink: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-}
-.biolink-theme .clinic-row-clean:hover .clinic-row-whatsapp-pill {
-  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.36);
-  filter: brightness(1.04);
-}
-.biolink-theme .clinic-row-whatsapp-pill::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none;
-  animation: buttonShine 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-@keyframes buttonShine {
-  0%, 70% { left: -100%; }
-  100% { left: 200%; }
+  letter-spacing: -0.015em;
+  color: #1F2328;
 }
 
-/* CLEAN SECONDARY MENU LIST */
+/* CLEAN FLAT GREEN WHATSAPP BUTTON (NO SHINE, NO HEAVY SHADOW) */
+.biolink-theme .clinic-row-whatsapp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: #1E9E4E;
+  border: 1px solid #1B8F46;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+.biolink-theme .clinic-row-clean:hover .clinic-row-whatsapp-pill {
+  background: #198A43;
+}
+
+/* STANDARDIZED SECONDARY BUTTONS (CONVÊNIOS, CIRURGIAS, SITE — ZERO BROWN) */
 .biolink-theme .biolink-menu-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid #e5dac9;
+  gap: 7px;
 }
 .biolink-theme .biolink-menu-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
-  padding: 16px 4px;
-  border: 0;
-  border-bottom: 1px solid #e5dac9;
-  background: transparent;
-  color: #281e17;
+  padding: 9px 10px 9px 14px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E5E3DD;
+  box-shadow: var(--shadow-card);
+  color: #1F2328;
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   text-align: left;
   cursor: pointer;
-  transition: color 0.2s ease, padding-left 0.2s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 .biolink-theme .biolink-menu-item:hover {
-  color: #80664b;
-  padding-left: 4px;
-}
-.biolink-theme .biolink-menu-chevron {
-  color: #9a8064;
-  flex-shrink: 0;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-.biolink-theme .biolink-menu-item:hover .biolink-menu-chevron {
-  transform: translateX(3px);
-  color: #35291f;
+  border-color: #C8C5BC;
+  background: #FFFFFF;
 }
 .biolink-theme .biolink-menu-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 5px 12px;
   border-radius: 100px;
-  background: #f3ece1;
-  border: 1px solid #dfd3c2;
-  color: #5c5043;
+  background: #F2F1ED;
+  border: 1px solid #E2E0D9;
+  color: #1F2328;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   flex-shrink: 0;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .biolink-theme .biolink-menu-item:hover .biolink-menu-cta {
-  background: #35291f;
-  border-color: #35291f;
-  color: #fffefa;
+  background: #1F2328;
+  border-color: #1F2328;
+  color: #FFFFFF;
 }
 
-/* BUTTONS */
+/* STANDARD NEUTRAL BUTTONS (NO BROWN) */
 .biolink-theme .button {
   display: inline-flex;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  background: #35291f;
-  border: 1px solid #35291f;
-  color: #fffefa;
-  padding: 9px 18px;
+  min-height: 40px;
+  background: #1F2328;
+  border: 1px solid #1F2328;
+  color: #FFFFFF;
+  padding: 8px 18px;
   border-radius: 100px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.25s cubic-bezier(0.2, 0, 0.2, 1);
-  box-shadow: 0 6px 18px rgba(53, 41, 31, 0.14);
+  transition: background 0.18s ease, border-color 0.18s ease;
   cursor: pointer;
 }
 .biolink-theme .button:hover {
-  background: #4e3b2d;
-  border-color: #4e3b2d;
-  color: #fffefa;
-  transform: translateY(-2px);
+  background: #32383F;
+  border-color: #32383F;
+  color: #FFFFFF;
 }
 
-/* LIGHT GOOGLE REVIEWS INTEGRATED INTO BIOLINK */
+/* GOOGLE REVIEWS INTEGRATED INTO BIOLINK (NEUTRAL OFF-WHITE HARMONY) */
 .biolink-theme .testimonials-section-biolink {
   background: transparent;
   border: 0;
   border-radius: 0;
-  padding: 8px 0 28px;
+  padding: 14px 0 24px;
   box-shadow: none;
 }
 .biolink-theme .testimonials-biolink-title {
-  font-size: 18px !important;
+  font-size: 16px !important;
   line-height: 1.2 !important;
-  letter-spacing: -0.025em;
-  color: #281e17;
+  letter-spacing: -0.02em;
+  color: #1F2328;
   margin: 0;
+}
+.biolink-theme .testimonial-card {
+  background: #FFFFFF;
+  border-color: #E5E3DD;
+  box-shadow: var(--shadow-card);
+}
+.biolink-theme .testimonial-card:hover {
+  border-color: #C8C5BC;
+  background: #FFFFFF;
+}
+.biolink-theme .testimonial-author {
+  color: #1F2328;
+}
+.biolink-theme .testimonial-tag {
+  color: #666E76;
+}
+.biolink-theme .testimonial-body {
+  color: #3B424A;
+}
+.biolink-theme .testimonial-nav-btn {
+  border-color: #DCDAD3;
+  background: #FFFFFF;
+  color: #1F2328;
+}
+.biolink-theme .testimonial-nav-btn:hover {
+  background: #1F2328;
+  border-color: #1F2328;
+  color: #FFFFFF;
+}
+.biolink-theme .testimonial-counter {
+  color: #666E76;
+}
+.biolink-theme .testimonial-dot {
+  background: #DCDAD3;
+}
+.biolink-theme .testimonial-dot:hover {
+  background: #A8A59D;
+}
+.biolink-theme .testimonial-dot.is-active {
+  background: #1F2328;
 }

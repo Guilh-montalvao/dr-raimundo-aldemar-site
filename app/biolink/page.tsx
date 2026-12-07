@@ -26,21 +26,74 @@ function whatsappUrl(phone: string, clinic: string) {
 const clinics = [
   {
     id: "asanorte",
-    label: "Asa Norte · Unidade Otorhynus",
-    clinicName: "Unidade Otorhynus (Asa Norte)",
+    label: "Asa Norte · Otorhynus",
+    clinicName: "Otorhynus (Asa Norte)",
     whatsapp: "61985743764",
   },
   {
     id: "gama",
-    label: "Gama · Clínica Otogama",
-    clinicName: "Clínica Otogama (Gama)",
+    label: "Gama · Otogama",
+    clinicName: "Otogama (Gama)",
     whatsapp: "61983466377",
   },
   {
     id: "taguatinga",
-    label: "Taguatinga · CDO Otorrino",
+    label: "Taguatinga · CDO",
     clinicName: "CDO Otorrino (Taguatinga)",
     whatsapp: "61983230103",
+  },
+];
+
+const coverSlides = [
+  {
+    src: "/media/infantil.jpg",
+    alt: "Dr. Raimundo Aldemar acolhendo pequeno paciente",
+    pos: "50% 20%",
+  },
+  {
+    src: "/media/background-hero-section.jpg",
+    alt: "Dr. Raimundo Aldemar em procedimento cirúrgico otorrinolaringológico",
+    pos: "64% 28%",
+  },
+  {
+    src: "/media/super-herois-kids2.jpeg",
+    alt: "Dr. Raimundo Aldemar com pequeno paciente vestido de Super-Homem",
+    pos: "50% 34%",
+  },
+  {
+    src: "/media/consulta.jpg",
+    alt: "Dr. Raimundo Aldemar em atendimento clínico para adultos",
+    pos: "50% 22%",
+  },
+  {
+    src: "/media/super-herois-kids3.jpeg",
+    alt: "Dr. Raimundo Aldemar com criança caracterizada de super-herói no centro cirúrgico",
+    pos: "50% 34%",
+  },
+  {
+    src: "/media/cirurgia.jpg",
+    alt: "Dr. Raimundo Aldemar com fotóforo cirúrgico",
+    pos: "64% 25%",
+  },
+  {
+    src: "/media/super-herois-kids4.jpeg",
+    alt: "Dr. Raimundo Aldemar acolhendo pequena paciente com capa e máscara rosa",
+    pos: "50% 22%",
+  },
+  {
+    src: "/media/exame-nasal.jpg",
+    alt: "Dr. Raimundo Aldemar realizando exame nasal em consultório",
+    pos: "50% 34%",
+  },
+  {
+    src: "/media/super-herois-kids5.jpeg",
+    alt: "Dr. Raimundo Aldemar no consultório com pequeno paciente fantasiado de Homem-Aranha",
+    pos: "50% 30%",
+  },
+  {
+    src: "/media/super-herois-kids6.jpeg",
+    alt: "Dr. Raimundo Aldemar com pequeno paciente caracterizado de Batman",
+    pos: "50% 24%",
   },
 ];
 
@@ -52,6 +105,19 @@ export default function BiolinkPage() {
   const [copied, setCopied] = useState(false);
   const [conveniosModalOpen, setConveniosModalOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [coverIdx, setCoverIdx] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setCoverIdx((prev) => (prev + 1) % coverSlides.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!introStartedRef.current) {
@@ -116,9 +182,9 @@ export default function BiolinkPage() {
             "<"
           )
           .fromTo(
-            ".cinematic-cover-img",
-            { scale: 1.06, opacity: 0.85 },
-            { scale: 1, opacity: 1, duration: 1.2, ease: "power2.out" },
+            ".cinematic-hero-cover",
+            { opacity: 0.85 },
+            { opacity: 1, duration: 1.0, ease: "power2.out" },
             "-=0.6"
           )
           .fromTo(
@@ -265,23 +331,29 @@ export default function BiolinkPage() {
         </span>
       </div>
 
-      {/* 1. FUNDO EDITORIAL CREME ORIGINAL */}
-      <div className="cinematic-bg-container" aria-hidden="true">
-        <div className="biolink-ambient-glow" />
-      </div>
+      {/* 1. FUNDO OFF-WHITE (#FAF9F6) */}
+      <div className="cinematic-bg-container" aria-hidden="true" />
 
-      {/* 2. CAPA NO TOPO COM DR. RAIMUNDO E A CRIANÇA */}
-      <div className="cinematic-hero-cover relative w-full h-36 sm:h-44 md:h-48 overflow-hidden">
-        <img
-          src="/media/infantil.jpg"
-          alt="Dr. Raimundo Aldemar acolhendo pequeno paciente"
-          className="cinematic-cover-img w-full h-full object-cover object-[center_22%]"
-        />
+      {/* 2. CAPA NO TOPO COM TROCA SUAVE (INFANTIL + ADULTO) */}
+      <div className="cinematic-hero-cover relative w-full h-44 sm:h-52 overflow-hidden bg-[#FAF9F6]">
+        {coverSlides.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            loading={index <= 1 ? "eager" : "lazy"}
+            decoding="async"
+            style={{ objectPosition: slide.pos }}
+            className={`biolink-cover-slide${
+              index === coverIdx ? " is-active" : ""
+            }`}
+          />
+        ))}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-x-0 top-0 -bottom-1 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(248, 245, 239, 0.04) 0%, rgba(248, 245, 239, 0.2) 48%, rgba(248, 245, 239, 0.88) 84%, #f8f5ef 100%)",
+              "linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, 0.14) 55%, rgba(250, 249, 246, 0.88) 84%, #FAF9F6 96%, #FAF9F6 100%)",
           }}
         />
 
@@ -289,25 +361,25 @@ export default function BiolinkPage() {
         <button
           type="button"
           onClick={handleShare}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#fffefa]/90 hover:bg-[#fffefa] text-[#35291f] border border-[#dfd3c2] text-[11px] backdrop-blur-md transition-all cursor-pointer shadow-sm"
+          className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 hover:bg-white text-[#1F2328] border border-[#E5E3DD] text-[11px] backdrop-blur-md transition-colors cursor-pointer"
           title="Compartilhar ou copiar link"
           aria-label="Compartilhar link do Dr. Raimundo Aldemar"
         >
           {copied ? (
             <>
-              <Check size={13} className="text-[#1f9d55]" />
-              <span className="text-[#1f9d55] font-semibold">Copiado</span>
+              <Check size={13} className="text-[#1E9E4E]" />
+              <span className="text-[#1E9E4E] font-semibold">Copiado</span>
             </>
           ) : (
-            <Share2 size={14} className="text-[#35291f]" />
+            <Share2 size={14} className="text-[#1F2328]" />
           )}
         </button>
       </div>
 
-      {/* 3. CONTEÚDO CLEAN E DIRETO DO BIOLINK */}
-      <main className="w-full max-w-[480px] mx-auto px-5 pb-6 z-10 flex-1 flex flex-col">
+      {/* 3. CONTEÚDO COMPACTO E CLEAN DO BIOLINK */}
+      <main className="w-full max-w-[460px] mx-auto px-4 pb-3 z-10 flex-1 flex flex-col">
         {/* IDENTIDADE CLEAN */}
-        <section className="w-full flex flex-col items-center text-center pt-1 mb-7">
+        <section className="w-full flex flex-col items-center text-center mb-3.5">
           <h1 className="sr-only">
             Dr. Raimundo Aldemar — Otorrinolaringologista
           </h1>
@@ -319,13 +391,13 @@ export default function BiolinkPage() {
             className="profile-avatar-wrap biolink-brand-logo"
           />
 
-          <p className="profile-meta-item text-[13.5px] text-[#5c5043] leading-relaxed mt-0.5">
+          <p className="profile-meta-item text-[12.5px] text-[#4B525A] leading-snug">
             Referência em{" "}
             <mark className="editorial-mark">
               atendimento infantil e adulto
             </mark>
           </p>
-          <p className="profile-meta-item text-[12px] text-[#8c7256] tracking-[0.03em] mt-1.5">
+          <p className="profile-meta-item text-[11.5px] text-[#666E76] tracking-[0.02em] mt-1">
             CRM-DF 20094 · RQE 13936 · Brasília – DF
           </p>
           <Link
@@ -333,17 +405,17 @@ export default function BiolinkPage() {
             className="profile-meta-item biolink-about-btn"
           >
             <span>Conheça o Dr. Raimundo</span>
-            <ArrowUpRight size={14} />
+            <ArrowUpRight size={13} />
           </Link>
         </section>
 
-        {/* AGENDAMENTOS PELO WHATSAPP — 3 OPÇÕES SUPER LIMPAS */}
-        <section id="unidades" className="w-full mb-5">
+        {/* AGENDAMENTOS PELO WHATSAPP — 3 OPÇÕES COMPACTAS */}
+        <section id="unidades" className="w-full mb-2.5">
           <h2 id="unidades-header" className="biolink-section-heading">
             Agendamentos pelo WhatsApp
           </h2>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-1.5">
             {clinics.map((clinic) => (
               <a
                 key={clinic.id}
@@ -354,7 +426,7 @@ export default function BiolinkPage() {
               >
                 <span className="clinic-row-name">{clinic.label}</span>
                 <span className="clinic-row-whatsapp-pill">
-                  <MessageCircle size={13} className="fill-white/20 shrink-0" />
+                  <MessageCircle size={13} className="shrink-0" />
                   <span>Agendar</span>
                 </span>
               </a>
@@ -362,7 +434,7 @@ export default function BiolinkPage() {
           </div>
         </section>
 
-        {/* OPÇÕES SECUNDÁRIAS EM LISTA MINIMALISTA */}
+        {/* OPÇÕES SECUNDÁRIAS PADRONIZADAS (SEM MARROM) */}
         <nav className="biolink-menu-list" aria-label="Mais informações">
           <button
             type="button"
@@ -411,17 +483,17 @@ export default function BiolinkPage() {
             onClick={() => setShareModalOpen(false)}
           >
             <div
-              className="w-full max-w-[400px] bg-[#f8f5ef] border border-[#dfd3c2] rounded-2xl p-5 text-[#35291f] shadow-2xl"
+              className="w-full max-w-[400px] bg-[#FAF9F6] border border-[#E5E3DD] rounded-2xl p-5 text-[#1F2328] shadow-xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8c7256] block mb-1">
+                  <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#666E76] block mb-1">
                     COMPARTILHAR
                   </span>
                   <h3
                     id="biolink-share-title"
-                    className="text-[17px] font-semibold text-[#281e17] m-0"
+                    className="text-[17px] font-semibold text-[#1F2328] m-0"
                   >
                     Enviar links do Dr. Raimundo
                   </h3>
@@ -444,7 +516,7 @@ export default function BiolinkPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setShareModalOpen(false)}
-                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb556] text-white font-semibold text-[13.5px] transition-colors"
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#1E9E4E] hover:bg-[#198A43] text-white font-semibold text-[13.5px] transition-colors"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MessageCircle size={17} />
@@ -456,17 +528,17 @@ export default function BiolinkPage() {
                 <button
                   type="button"
                   onClick={copyLinksUrl}
-                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#fffefa] hover:bg-[#f3ece1] border border-[#dfd3c2] text-[#281e17] font-medium text-[13.5px] transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white hover:bg-[#F2F1ED] border border-[#E5E3DD] text-[#1F2328] font-medium text-[13.5px] transition-colors cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     {copied ? (
-                      <Check size={17} className="text-[#1f9d55]" />
+                      <Check size={17} className="text-[#1E9E4E]" />
                     ) : (
-                      <Copy size={16} className="text-[#80664b]" />
+                      <Copy size={16} className="text-[#4B525A]" />
                     )}
                     {copied ? "Link copiado!" : "Copiar link"}
                   </span>
-                  <span className="text-[11px] text-[#74685d] truncate max-w-[165px]">
+                  <span className="text-[11px] text-[#666E76] truncate max-w-[165px]">
                     drraimundoaldemar.com.br/links
                   </span>
                 </button>
@@ -476,12 +548,12 @@ export default function BiolinkPage() {
           document.body
         )}
 
-      {/* RODAPÉ COMPACTO */}
-      <footer className="cinematic-footer w-full border-t border-[#e2d6c5] bg-[#f3ece1] py-3.5 px-4 sm:px-6 text-center flex flex-col items-center z-10">
-        <p className="text-[11.5px] text-[#281e17] font-medium">
+      {/* RODAPÉ COMPACTO OFF-WHITE */}
+      <footer className="cinematic-footer w-full border-t border-[#E5E3DD] bg-[#F3F2EE] py-3 px-4 sm:px-6 text-center flex flex-col items-center z-10">
+        <p className="text-[11.5px] text-[#1F2328] font-medium">
           Dr. Raimundo Aldemar Silva Filho · Médico Otorrinolaringologista
         </p>
-        <p className="text-[10.5px] text-[#74685d]">
+        <p className="text-[10.5px] text-[#666E76]">
           CRM-DF 20094 · RQE 13936 · Brasília — DF
         </p>
       </footer>

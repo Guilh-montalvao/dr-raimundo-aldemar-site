@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./biolink.css";
 
 export const viewport: Viewport = {
-  themeColor: "#f8f5ef",
+  themeColor: "#FAF9F6",
   width: "device-width",
   initialScale: 1,
 };

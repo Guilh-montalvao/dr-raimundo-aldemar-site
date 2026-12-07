@@ -51,19 +51,9 @@ const coverSlides = [
     pos: "50% 20%",
   },
   {
-    src: "/media/background-hero-section.jpg",
-    alt: "Dr. Raimundo Aldemar em procedimento cirúrgico otorrinolaringológico",
-    pos: "64% 28%",
-  },
-  {
     src: "/media/super-herois-kids2.jpeg",
     alt: "Dr. Raimundo Aldemar com pequeno paciente vestido de Super-Homem",
     pos: "50% 34%",
-  },
-  {
-    src: "/media/consulta.jpg",
-    alt: "Dr. Raimundo Aldemar em atendimento clínico para adultos",
-    pos: "50% 22%",
   },
   {
     src: "/media/super-herois-kids3.jpeg",
@@ -71,19 +61,9 @@ const coverSlides = [
     pos: "50% 34%",
   },
   {
-    src: "/media/cirurgia.jpg",
-    alt: "Dr. Raimundo Aldemar com fotóforo cirúrgico",
-    pos: "64% 25%",
-  },
-  {
     src: "/media/super-herois-kids4.jpeg",
     alt: "Dr. Raimundo Aldemar acolhendo pequena paciente com capa e máscara rosa",
     pos: "50% 22%",
-  },
-  {
-    src: "/media/exame-nasal.jpg",
-    alt: "Dr. Raimundo Aldemar realizando exame nasal em consultório",
-    pos: "50% 34%",
   },
   {
     src: "/media/super-herois-kids5.jpeg",
@@ -94,6 +74,26 @@ const coverSlides = [
     src: "/media/super-herois-kids6.jpeg",
     alt: "Dr. Raimundo Aldemar com pequeno paciente caracterizado de Batman",
     pos: "50% 24%",
+  },
+  {
+    src: "/media/background-hero-section.jpg",
+    alt: "Dr. Raimundo Aldemar em procedimento cirúrgico otorrinolaringológico",
+    pos: "64% 28%",
+  },
+  {
+    src: "/media/consulta.jpg",
+    alt: "Dr. Raimundo Aldemar em atendimento clínico para adultos",
+    pos: "50% 22%",
+  },
+  {
+    src: "/media/cirurgia.jpg",
+    alt: "Dr. Raimundo Aldemar com fotóforo cirúrgico",
+    pos: "64% 25%",
+  },
+  {
+    src: "/media/exame-nasal.jpg",
+    alt: "Dr. Raimundo Aldemar realizando exame nasal em consultório",
+    pos: "50% 34%",
   },
 ];
 
@@ -334,8 +334,8 @@ export default function BiolinkPage() {
       {/* 1. FUNDO OFF-WHITE (#FAF9F6) */}
       <div className="cinematic-bg-container" aria-hidden="true" />
 
-      {/* 2. CAPA NO TOPO COM TROCA SUAVE (INFANTIL + ADULTO) */}
-      <div className="cinematic-hero-cover relative w-full h-44 sm:h-52 overflow-hidden bg-[#FAF9F6]">
+      {/* 2. CAPA NO TOPO COM TROCA SUAVE (INFANTIL PRIMEIRO + ADULTO) */}
+      <div className="cinematic-hero-cover relative w-full h-56 sm:h-64 overflow-hidden bg-[#FAF9F6]">
         {coverSlides.map((slide, index) => (
           <img
             key={slide.src}
@@ -353,7 +353,7 @@ export default function BiolinkPage() {
           className="absolute inset-x-0 top-0 -bottom-1 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, 0.14) 55%, rgba(250, 249, 246, 0.88) 84%, #FAF9F6 96%, #FAF9F6 100%)",
+              "linear-gradient(180deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, 0) 64%, rgba(250, 249, 246, 0.72) 86%, #FAF9F6 96%, #FAF9F6 100%)",
           }}
         />
 
@@ -377,7 +377,7 @@ export default function BiolinkPage() {
       </div>
 
       {/* 3. CONTEÚDO COMPACTO E CLEAN DO BIOLINK */}
-      <main className="w-full max-w-[460px] mx-auto px-4 pb-3 z-10 flex-1 flex flex-col">
+      <main className="relative w-full max-w-[460px] mx-auto px-4 -mt-7 sm:-mt-8 pb-3 z-10 flex-1 flex flex-col">
         {/* IDENTIDADE CLEAN */}
         <section className="w-full flex flex-col items-center text-center mb-3.5">
           <h1 className="sr-only">

@@ -252,8 +252,8 @@ export default function Home() {
             "-=0.35"
           )
           .fromTo(
-            ".hero-photo-layer",
-            { scale: 1.02 },
+            ".hero-unified-media",
+            { scale: 1.03 },
             { scale: 1, duration: 1.4, ease: "power2.out" },
             "-=0.55"
           )
@@ -378,9 +378,8 @@ export default function Home() {
         {/* HERO SECTION UNIFICADO & CLARO — CRIANÇAS E ADULTOS */}
         <section
           id="inicio"
-          className={`hero hero-unified${
-            heroFocus !== "none" ? ` is-focus-${heroFocus}` : ""
-          }`}
+          className={`hero hero-unified${heroFocus !== "none" ? ` is-focus-${heroFocus}` : ""
+            }`}
         >
           {/* Fundo Fotográfico Duplo Unificado (Super-Heróis passando a cada 2,5s + Adulto) */}
           <div className="hero-unified-media" aria-hidden="true">
@@ -393,9 +392,8 @@ export default function Home() {
                   loading={index <= 1 ? "eager" : "lazy"}
                   decoding="async"
                   style={{ objectPosition: slide.pos }}
-                  className={`hero-slide-img${
-                    index === heroKidsIdx ? " is-active" : ""
-                  }`}
+                  className={`hero-slide-img${index === heroKidsIdx ? " is-active" : ""
+                    }`}
                 />
               ))}
             </div>
@@ -408,9 +406,8 @@ export default function Home() {
                   loading={index <= 1 ? "eager" : "lazy"}
                   decoding="async"
                   style={{ objectPosition: slide.pos }}
-                  className={`hero-slide-img${
-                    index === heroAdultIdx ? " is-active" : ""
-                  }`}
+                  className={`hero-slide-img${index === heroAdultIdx ? " is-active" : ""
+                    }`}
                 />
               ))}
             </div>
@@ -815,9 +812,8 @@ export default function Home() {
             {areas.map((area) => (
               <div
                 key={area.id}
-                className={`area-image ${
-                  activeArea === area.id ? "is-active" : ""
-                }`}
+                className={`area-image ${activeArea === area.id ? "is-active" : ""
+                  }`}
                 role="img"
                 aria-hidden={activeArea !== area.id}
                 aria-label={`Atendimento de otorrinolaringologista — ${area.title}`}

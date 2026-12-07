@@ -2,99 +2,45 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import gsap from "gsap";
 import {
-  MapPin,
   MessageCircle,
-  Globe,
   Share2,
   Check,
   ArrowUpRight,
-  ShieldCheck,
   X,
   Copy,
 } from "lucide-react";
 import {
-  otorhynusConvenios,
-  otogamaConvenios,
-  cdoConvenios,
   surgeryWhatsapp,
-  InstagramIcon,
   UnifiedConveniosModal,
-  unifiedConvenios,
 } from "@/components/site-chrome";
 import { TestimonialsSection } from "@/components/testimonials-section";
-
-const siteUrl = "https://drraimundoaldemar.com.br";
-const instagramUrl =
-  "https://www.instagram.com/raimundo.otorrino?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==";
 
 function whatsappUrl(phone: string, clinic: string) {
   const text = `Olá! Gostaria de agendar uma consulta com o Dr. Raimundo Aldemar, otorrinolaringologista, na ${clinic}.`;
   return `https://wa.me/55${phone}?text=${encodeURIComponent(text)}`;
 }
 
-interface Clinic {
-  id: string;
-  region: string;
-  name: string;
-  badge: string;
-  address: string;
-  neighborhood: string;
-  whatsapp: string;
-  phone: string;
-  phoneRaw: string;
-  mapUrl: string;
-  image: string;
-  convenios: { name: string; logo: string }[];
-  featured?: boolean;
-}
-
-const clinics: Clinic[] = [
+const clinics = [
   {
     id: "asanorte",
-    region: "ASA NORTE",
-    name: "Unidade Otorhynus",
-    badge: "Ed. Multiclínicas",
-    address: "SHLN, Bloco J, Edifício Multiclínicas, Salas 102 a 104",
-    neighborhood: "Asa Norte · Brasília, DF",
+    label: "Asa Norte · Unidade Otorhynus",
+    clinicName: "Unidade Otorhynus (Asa Norte)",
     whatsapp: "61985743764",
-    phone: "(61) 3340-8859",
-    phoneRaw: "+556133408859",
-    mapUrl: "https://maps.app.goo.gl/aCMiRG8jYqY3nrcW8",
-    image: "/media/otorhynus.jpg",
-    convenios: otorhynusConvenios,
-    featured: true,
   },
   {
     id: "gama",
-    region: "GAMA",
-    name: "Clínica Otogama",
-    badge: "Gama Sul",
-    address: "Quadra 01, Conjunto A, Lote 4, 1º andar",
-    neighborhood: "Gama Sul · Brasília, DF",
+    label: "Gama · Clínica Otogama",
+    clinicName: "Clínica Otogama (Gama)",
     whatsapp: "61983466377",
-    phone: "(61) 3254-0111",
-    phoneRaw: "+556132540111",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Clinica+Otogama+Quadra+1+Gama+Sul",
-    image: "/media/otogama.jpg",
-    convenios: otogamaConvenios,
   },
   {
     id: "taguatinga",
-    region: "TAGUATINGA",
-    name: "CDO Otorrino",
-    badge: "Hospital Anchieta",
-    address: "Centro Médico Hospital Anchieta, Salas 111/112 B",
-    neighborhood: "Área Especial 08/09/10, Setor C Norte",
+    label: "Taguatinga · CDO Otorrino",
+    clinicName: "CDO Otorrino (Taguatinga)",
     whatsapp: "61983230103",
-    phone: "(61) 3352-6994",
-    phoneRaw: "+556133526994",
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=CDO+Otorrino+Hospital+Anchieta+Taguatinga",
-    image: "/media/cdootorrino.jpg",
-    convenios: cdoConvenios,
   },
 ];
 
@@ -188,7 +134,7 @@ export default function BiolinkPage() {
               opacity: 1,
               y: 0,
               duration: 0.45,
-              stagger: 0.07,
+              stagger: 0.06,
               ease: "power2.out",
             },
             "-=0.45"
@@ -200,24 +146,24 @@ export default function BiolinkPage() {
             "-=0.3"
           )
           .fromTo(
-            ".cinematic-clinic-card",
-            { opacity: 0, y: 18 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.08,
-              ease: "power2.out",
-            },
-            "-=0.3"
-          )
-          .fromTo(
-            ".official-link-card",
-            { opacity: 0, y: 12 },
+            ".clinic-row-clean",
+            { opacity: 0, y: 14 },
             {
               opacity: 1,
               y: 0,
               duration: 0.45,
+              stagger: 0.07,
+              ease: "power2.out",
+            },
+            "-=0.28"
+          )
+          .fromTo(
+            ".biolink-menu-item",
+            { opacity: 0, y: 10 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.4,
               stagger: 0.06,
               ease: "power2.out",
             },
@@ -283,7 +229,7 @@ export default function BiolinkPage() {
       ref={containerRef}
       className="relative w-full min-h-screen flex flex-col justify-between"
     >
-      {/* 0. SITE INTRO OVERLAY (Matches Home Page) */}
+      {/* 0. SITE INTRO OVERLAY */}
       <div
         ref={introRef}
         className="site-intro"
@@ -319,13 +265,12 @@ export default function BiolinkPage() {
         </span>
       </div>
 
-      {/* 1. FUNDO EDITORIAL LUXO EM CSS PURO (SEM IMAGEM DE FUNDO) */}
+      {/* 1. FUNDO EDITORIAL CREME ORIGINAL */}
       <div className="cinematic-bg-container" aria-hidden="true">
         <div className="biolink-ambient-glow" />
-        <div className="biolink-micro-grid" />
       </div>
 
-      {/* 2. CAPA COM DR. RAIMUNDO E A CRIANÇA (DEGRADÊ CREME LUMINOSO) */}
+      {/* 2. CAPA NO TOPO COM DR. RAIMUNDO E A CRIANÇA */}
       <div className="cinematic-hero-cover relative w-full h-36 sm:h-44 md:h-48 overflow-hidden">
         <img
           src="/media/infantil.jpg"
@@ -340,7 +285,7 @@ export default function BiolinkPage() {
           }}
         />
 
-        {/* Botão Compartilhar (ícone claro discreto) */}
+        {/* Botão Compartilhar */}
         <button
           type="button"
           onClick={handleShare}
@@ -359,223 +304,102 @@ export default function BiolinkPage() {
         </button>
       </div>
 
-      {/* 3. CONTEÚDO MINIMALISTA CLARO DO BIOLINK */}
-      <main className="w-full max-w-[560px] mx-auto px-4 pb-8 z-10 flex-1 flex flex-col gap-3">
+      {/* 3. CONTEÚDO CLEAN E DIRETO DO BIOLINK */}
+      <main className="w-full max-w-[480px] mx-auto px-5 pb-6 z-10 flex-1 flex flex-col">
         {/* IDENTIDADE CLEAN */}
-        <section className="w-full flex flex-col items-center text-center mb-1">
-          <div className="profile-avatar-wrap -mt-10 sm:-mt-12 mb-2 z-20">
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#fffefa]/95 border border-[#e5dac9] shadow-[0_10px_28px_rgba(53,41,31,0.1)] backdrop-blur-md transition-transform duration-300 hover:scale-[1.02]"
-              aria-label="Instagram @raimundo.otorrino"
-            >
-              <img
-                src="/media/dr-raimundo-consultorio.jpg"
-                alt="Dr. Raimundo Aldemar"
-                className="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover object-[50%_18%] border-2 border-[#fffefa] ring-1 ring-[#d5c2aa] shrink-0"
-                width="52"
-                height="52"
-              />
-              <div className="text-left pr-1.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-heading text-[15px] sm:text-[16px] font-bold text-[#281e17] leading-tight">
-                    Dr. Raimundo Aldemar
-                  </span>
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="#1d9bf0"
-                    aria-label="Perfil verificado"
-                    className="shrink-0"
-                  >
-                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z" />
-                  </svg>
-                </div>
-                <span className="text-[12px] text-[#74685d] block leading-tight mt-0.5">
-                  @raimundo.otorrino
-                </span>
-              </div>
-            </a>
-          </div>
+        <section className="w-full flex flex-col items-center text-center pt-1 mb-7">
+          <h1 className="sr-only">
+            Dr. Raimundo Aldemar — Otorrinolaringologista
+          </h1>
+          <img
+            src="/media/logo.png"
+            alt="Dr. Raimundo Aldemar — Médico Otorrinolaringologista"
+            width="640"
+            height="213"
+            className="profile-avatar-wrap biolink-brand-logo"
+          />
 
-          <p className="profile-meta-item text-[11.5px] sm:text-[12px] tracking-[0.04em] text-[#8c7256] font-medium">
-            Otorrinolaringologista · CRM-DF 20094 · RQE 13936
+          <p className="profile-meta-item text-[13.5px] text-[#5c5043] leading-relaxed mt-0.5">
+            Referência em{" "}
+            <mark className="editorial-mark">
+              atendimento infantil e adulto
+            </mark>
           </p>
+          <p className="profile-meta-item text-[12px] text-[#8c7256] tracking-[0.03em] mt-1.5">
+            CRM-DF 20094 · RQE 13936 · Brasília – DF
+          </p>
+          <Link
+            href="/o-medico"
+            className="profile-meta-item biolink-about-btn"
+          >
+            <span>Conheça o Dr. Raimundo</span>
+            <ArrowUpRight size={14} />
+          </Link>
         </section>
 
-        {/* AS 3 UNIDADES DE ATENDIMENTO (CLEAN, CLARAS E SEM POLUIÇÃO NO FUNDO) */}
-        <section id="unidades" className="flex flex-col gap-2.5">
-          {clinics.map((clinic) => (
-            <article
-              key={clinic.id}
-              className={`cinematic-clinic-card clinic-card-light ${
-                clinic.featured ? "featured" : ""
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <img
-                    src={clinic.image}
-                    alt={clinic.name}
-                    className="clinic-card-thumb"
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                  />
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#8c7256] block leading-none mb-1">
-                      {clinic.region}
-                    </span>
-                    <h2 className="clinic-card-title truncate">
-                      {clinic.name}
-                    </h2>
-                    <span className="text-[11px] text-[#74685d] block truncate mt-0.5">
-                      {clinic.badge} · {clinic.convenios.length} convênios
-                    </span>
-                  </div>
-                </div>
+        {/* AGENDAMENTOS PELO WHATSAPP — 3 OPÇÕES SUPER LIMPAS */}
+        <section id="unidades" className="w-full mb-5">
+          <h2 id="unidades-header" className="biolink-section-heading">
+            Agendamentos pelo WhatsApp
+          </h2>
 
-                <a
-                  href={clinic.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#f3ece1] hover:bg-[#35291f] border border-[#dfd3c2] text-[#35291f] hover:text-[#fffefa] transition-colors shrink-0"
-                  title={`Abrir mapa — ${clinic.name}`}
-                  aria-label={`Abrir mapa — ${clinic.name}`}
-                >
-                  <MapPin size={14} />
-                </a>
-              </div>
-
+          <div className="flex flex-col gap-2.5">
+            {clinics.map((clinic) => (
               <a
-                href={whatsappUrl(clinic.whatsapp, clinic.name)}
+                key={clinic.id}
+                href={whatsappUrl(clinic.whatsapp, clinic.clinicName)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button-whatsapp w-full !justify-between !min-h-[38px] !text-[12.5px] !py-1.5 !px-4"
+                className="clinic-row-clean"
               >
-                <span className="flex items-center gap-2">
-                  <MessageCircle size={15} className="fill-white/20" />
-                  <span>Agendar no WhatsApp</span>
+                <span className="clinic-row-name">{clinic.label}</span>
+                <span className="clinic-row-whatsapp-pill">
+                  <MessageCircle size={13} className="fill-white/20 shrink-0" />
+                  <span>Agendar</span>
                 </span>
-                <ArrowUpRight size={15} />
               </a>
-            </article>
-          ))}
+            ))}
+          </div>
         </section>
 
-        {/* BOTÃO UNIFICADO DE CONVÊNIOS (BUSCA RÁPIDA + FILTRO DAS 3 UNIDADES) */}
-        <button
-          type="button"
-          onClick={() => setConveniosModalOpen(true)}
-          className="official-link-card official-card px-4 py-3 flex items-center justify-between group transition-all w-full text-left cursor-pointer"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-full bg-[#f3ece1] border border-[#dfd3c2] flex items-center justify-center text-[#80664b] shrink-0">
-              <ShieldCheck size={17} />
-            </div>
-            <div className="min-w-0">
-              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors block truncate">
-                Consultar Convênios Atendidos
-              </span>
-              <span className="text-[11px] text-[#74685d] block truncate">
-                {unifiedConvenios.length} planos · Busque seu plano nas 3 unidades
-              </span>
-            </div>
-          </div>
-          <ArrowUpRight
-            size={15}
-            className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-2"
-          />
-        </button>
-
-        {/* CANAL DIRETO DE CIRURGIAS (CLARO E LIMPO) */}
-        <a
-          href={surgeryWhatsapp()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="official-link-card biolink-surgery-card group"
-        >
-          <img
-            src="/media/cirurgia.jpg"
-            alt="Agendar Cirurgia · Consultar Valores"
-            className="biolink-surgery-thumb"
-            width={48}
-            height={48}
-            loading="lazy"
-          />
-          <div className="biolink-surgery-info">
-            <strong className="biolink-action-title">
-              Agendar Cirurgia · Valores
-            </strong>
-            <span>Criança e Adulto · WhatsApp</span>
-          </div>
-          <span className="biolink-surgery-action" aria-hidden="true">
-            <MessageCircle size={15} />
-            <ArrowUpRight size={14} />
-          </span>
-        </a>
-
-        {/* SITE OFICIAL & INSTAGRAM (1 LINHA CADA) */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <a
-            href="/"
-            className="official-link-card official-card px-3.5 py-2.5 flex items-center justify-between group transition-all"
+        {/* OPÇÕES SECUNDÁRIAS EM LISTA MINIMALISTA */}
+        <nav className="biolink-menu-list" aria-label="Mais informações">
+          <button
+            type="button"
+            onClick={() => setConveniosModalOpen(true)}
+            className="biolink-menu-item"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-7 h-7 rounded-full bg-[#f3ece1] border border-[#dfd3c2] flex items-center justify-center text-[#35291f] group-hover:bg-[#35291f] group-hover:text-[#fffefa] transition-all shrink-0">
-                <Globe size={14} />
-              </div>
-              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors truncate">
-                Site Oficial
-              </span>
-            </div>
-            <ArrowUpRight
-              size={14}
-              className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
-            />
-          </a>
+            <span>Convênios atendidos</span>
+            <span className="biolink-menu-cta">Clique aqui</span>
+          </button>
 
           <a
-            href={instagramUrl}
+            href={surgeryWhatsapp()}
             target="_blank"
             rel="noopener noreferrer"
-            className="official-link-card official-card px-3.5 py-2.5 flex items-center justify-between group transition-all"
+            className="biolink-menu-item"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div
-                className="w-7 h-7 rounded-[8px] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform shrink-0"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 107%, #FFD600 0%, #FF7A00 28%, #FF0069 58%, #D300C5 80%, #7638FA 100%)",
-                }}
-              >
-                <InstagramIcon size={16} />
-              </div>
-              <span className="biolink-action-title text-[#281e17] group-hover:text-[#80664b] transition-colors truncate">
-                Instagram
-              </span>
-            </div>
-            <ArrowUpRight
-              size={14}
-              className="text-[#8c7256] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 ml-1"
-            />
+            <span>Informações sobre cirurgias</span>
+            <span className="biolink-menu-cta">Clique aqui</span>
           </a>
-        </div>
+
+          <Link href="/" className="biolink-menu-item">
+            <span>Site oficial</span>
+            <span className="biolink-menu-cta">Clique aqui</span>
+          </Link>
+        </nav>
       </main>
 
-      {/* 3. DEPOIMENTOS HORIZONTAIS DO GOOGLE */}
+      {/* AVALIAÇÕES NO GOOGLE */}
       <TestimonialsSection variant="biolink" />
 
-      {/* MODAL UNIFICADO DE CONVÊNIOS (CLARO) */}
+      {/* MODAL UNIFICADO DE CONVÊNIOS */}
       <UnifiedConveniosModal
         open={conveniosModalOpen}
         onClose={() => setConveniosModalOpen(false)}
       />
 
-      {/* MINI MODAL DE COMPARTILHAMENTO (TEMA CLARO) */}
+      {/* MINI MODAL DE COMPARTILHAMENTO */}
       {shareModalOpen &&
         typeof document !== "undefined" &&
         createPortal(
@@ -652,7 +476,7 @@ export default function BiolinkPage() {
           document.body
         )}
 
-      {/* 4. RODAPÉ CLARO COMPACTO */}
+      {/* RODAPÉ COMPACTO */}
       <footer className="cinematic-footer w-full border-t border-[#e2d6c5] bg-[#f3ece1] py-3.5 px-4 sm:px-6 text-center flex flex-col items-center z-10">
         <p className="text-[11.5px] text-[#281e17] font-medium">
           Dr. Raimundo Aldemar Silva Filho · Médico Otorrinolaringologista

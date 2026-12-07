@@ -318,7 +318,7 @@ function HorizontalReviewCarousel({
     <div
       className={cn(
         "testimonial-carousel-shell w-full mx-auto",
-        dark || compact ? "max-w-[560px] px-4" : "max-w-[820px]"
+        dark || compact ? "max-w-[480px] px-5" : "max-w-[820px]"
       )}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -421,27 +421,20 @@ export function TestimonialsSection({
         className="testimonials-section-biolink w-full z-10"
         aria-label="Avaliações reais no Google"
       >
-        <div className="w-full max-w-[560px] mx-auto px-4 flex items-end justify-between gap-3 mb-4">
-          <div>
-            <span className="eyebrow block mb-1">AVALIAÇÕES NO GOOGLE</span>
-            <h2 className="testimonials-biolink-title">
-              O que dizem os pacientes{" "}
-              <span className="serif">e as famílias.</span>
-            </h2>
+        <div className="w-full max-w-[480px] mx-auto px-5 flex flex-col items-center text-center gap-1 mb-4">
+          <div className="flex items-center gap-1 mb-0.5" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <Star key={idx} size={15} fill="#c49b5a" color="#c49b5a" />
+            ))}
           </div>
-          <div className="flex items-center gap-1.5 shrink-0 pb-0.5">
-            <div className="flex items-center gap-0.5" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star key={idx} size={12} fill="#d49b27" color="#d49b27" />
-              ))}
-            </div>
-            <span className="text-[11px] text-[#80664b] font-semibold">5,0</span>
-          </div>
+          <h2 className="testimonials-biolink-title">
+            Avaliações dos pacientes no Google
+          </h2>
         </div>
 
         <HorizontalReviewCarousel compact />
 
-        <div className="w-full max-w-[560px] mx-auto px-4 mt-5 flex flex-col items-center gap-2.5 text-center">
+        <div className="w-full max-w-[480px] mx-auto px-5 mt-5 flex flex-col items-center gap-2.5 text-center">
           <a
             href={GOOGLE_REVIEW_URL}
             target="_blank"

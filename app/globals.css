@@ -96,10 +96,15 @@
 .intro-bg-photo{position:absolute;inset:0;background:#f4ebe0 url('/media/intro-bg.png') right center/cover no-repeat;opacity:0;transform:scale(1.08);will-change:transform,opacity;z-index:-2}
 .intro-bg-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,245,239,.94) 0%,rgba(248,245,239,.82) 38%,rgba(248,245,239,.15) 68%,rgba(248,245,239,0) 100%);z-index:-1}
 .intro-content{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;width:100%;max-width:540px}
-@media(max-width:768px){.site-intro{justify-content:center;align-items:flex-end;padding:0 24px 72px}.intro-bg-photo{background-position:72% top}.intro-bg-shade{background:linear-gradient(0deg,rgba(248,245,239,.92) 0%,rgba(248,245,239,.58) 20%,rgba(248,245,239,.05) 44%,rgba(248,245,239,0) 100%)}}
-.intro-logo{width:clamp(310px,46vw,500px);height:auto;display:block;filter:drop-shadow(0 8px 24px rgba(53,41,31,.06));opacity:0;transform:translateY(18px) scale(0.95);will-change:opacity,transform}
-.intro-divider{width:52px;height:1.5px;background:var(--gold);margin:24px 0 16px;transform-origin:center;opacity:0;transform:scaleX(0);will-change:opacity,transform}
-.intro-subtitle{font-size:11px;letter-spacing:.26em;font-weight:500;color:var(--muted-foreground);text-transform:uppercase;opacity:0;transform:translateY(8px);will-change:opacity,transform}
+.intro-logo{width:clamp(350px,50vw,540px);height:auto;display:block;filter:drop-shadow(0 8px 24px rgba(53,41,31,.06));opacity:0;transform:translateY(18px) scale(0.95);will-change:opacity,transform}
+@media(max-width:768px){.site-intro{justify-content:center;align-items:flex-end;padding:0 18px 54px}.intro-bg-photo{background-position:72% top}.intro-bg-shade{background:linear-gradient(0deg,rgba(248,245,239,.98) 0%,rgba(248,245,239,.92) 34%,rgba(248,245,239,.45) 54%,rgba(248,245,239,0) 70%)}.intro-logo{width:clamp(300px,88vw,380px)}}
+.intro-divider{width:52px;height:1.5px;background:var(--gold);margin:14px 0 12px;transform-origin:center;opacity:0;transform:scaleX(0);will-change:opacity,transform}
+.intro-subtitle{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--brown);opacity:0;transform:translateY(8px);will-change:opacity,transform}
+.intro-crm{font-size:11px;letter-spacing:.14em;font-weight:600;color:var(--muted-foreground);text-transform:uppercase;margin-bottom:6px}
+.intro-ref-badge{font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:.22em;font-weight:700;color:#80664b;text-transform:uppercase}
+.intro-ref-title{font-family:'Manrope',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--brown);line-height:1.2}
+.intro-ref-sub{font-size:13.5px;font-weight:500;color:#5c5043;line-height:1.3}
+.intro-ref-count{display:inline-flex;align-items:center;margin-top:6px;padding:4px 13px;border-radius:100px;background:var(--brown);color:var(--cream);font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;letter-spacing:.02em}
 .intro-skip-hint{position:absolute;bottom:24px;font-size:10px;letter-spacing:.12em;color:#a5978a;opacity:0;transition:opacity .4s;pointer-events:none}
 
 /* Header actions & Instagram */
@@ -591,10 +596,6 @@ html,body{overflow-x:clip}
 .hero-unified.is-focus-crianca .hero-panel-crianca .hero-slide-img.is-active{transform:scale(1.045)}
 .hero-unified.is-focus-crianca .hero-panel-adulto .hero-slide-img.is-active{filter:saturate(.75) brightness(.96)}
 .hero-unified.is-focus-adulto .hero-panel-adulto .hero-slide-img.is-active{transform:scale(1.045)}
-.hero-unified.is-focus-adulto .hero-panel-crianca .hero-slide-img.is-active{filter:saturate(.75) brightness(.96)}
-.hero-slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .75s ease,transform 2.6s ease,filter .45s ease;will-change:opacity,transform}
-.hero-slide-img.is-active{opacity:1;transform:scale(1)}
-.hero-unified.is-focus-crianca .hero-panel-crianca .hero-slide-img.is-active{transform:scale(1.045)}
 .hero-unified.is-focus-adulto .hero-panel-crianca .hero-slide-img.is-active{filter:saturate(.75) brightness(.96)}
 .hero-unified-panel .hero-photo-crianca{background-position:56% 18%}
 .hero-unified-panel .hero-photo-adulto{background-position:76% 14%}

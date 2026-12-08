@@ -233,7 +233,7 @@ export default function Home() {
             y: -16,
             duration: 0.45,
             ease: "power2.in",
-            delay: 0.45,
+            delay: 1.35,
           })
           .to(
             ".intro-bg-photo",
@@ -363,9 +363,15 @@ export default function Home() {
             height="213"
           />
           <div className="intro-divider" />
-          <span className="intro-subtitle">
-            OTORRINOLARINGOLOGISTA · BRASÍLIA, DF
-          </span>
+          <div className="intro-subtitle">
+            <span className="intro-crm">
+              Otorrinolaringologista · CRM-DF 20094 · RQE 13936
+            </span>
+            <span className="intro-ref-badge">REFERÊNCIA</span>
+            <span className="intro-ref-title">em Cirurgia Infantil</span>
+            <span className="intro-ref-sub">Amígdalas e Adenoide</span>
+            <span className="intro-ref-count">+3 mil cirurgias</span>
+          </div>
         </div>
         <span className="intro-skip-hint">
           Clique em qualquer lugar para avançar

@@ -100,7 +100,7 @@ body:has(.biolink-theme) {
   max-width: 540px;
 }
 .biolink-theme .intro-logo {
-  width: clamp(270px, 42vw, 440px);
+  width: clamp(350px, 50vw, 540px);
   height: auto;
   display: block;
   opacity: 0;
@@ -111,37 +111,80 @@ body:has(.biolink-theme) {
   .biolink-theme .site-intro {
     justify-content: center;
     align-items: flex-end;
-    padding: 0 24px 72px;
+    padding: 0 18px 54px;
   }
   .biolink-theme .intro-bg-photo {
     background-position: 72% top;
   }
   .biolink-theme .intro-bg-shade {
-    background: linear-gradient(0deg, rgba(250, 249, 246, 0.95) 0%, rgba(250, 249, 246, 0.62) 20%, rgba(250, 249, 246, 0.05) 44%, rgba(250, 249, 246, 0) 100%);
+    background: linear-gradient(0deg, rgba(250, 249, 246, 0.98) 0%, rgba(250, 249, 246, 0.92) 34%, rgba(250, 249, 246, 0.45) 54%, rgba(250, 249, 246, 0) 70%);
   }
   .biolink-theme .intro-logo {
-    width: clamp(230px, 68vw, 300px);
+    width: clamp(300px, 88vw, 380px);
   }
 }
 .biolink-theme .intro-divider {
   width: 48px;
   height: 1.5px;
   background: #C8C5BC;
-  margin: 20px 0 14px;
+  margin: 14px 0 12px;
   transform-origin: center;
   opacity: 0;
   transform: scaleX(0);
   will-change: opacity, transform;
 }
 .biolink-theme .intro-subtitle {
-  font-size: 11px;
-  letter-spacing: 0.24em;
-  font-weight: 500;
-  color: #666E76;
-  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #1F2328;
   opacity: 0;
   transform: translateY(8px);
   will-change: opacity, transform;
+}
+.biolink-theme .intro-crm {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: #5C646C;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.biolink-theme .intro-ref-badge {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  color: #7A634A;
+  text-transform: uppercase;
+}
+.biolink-theme .intro-ref-title {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1F2328;
+  line-height: 1.2;
+}
+.biolink-theme .intro-ref-sub {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4B525A;
+  line-height: 1.3;
+}
+.biolink-theme .intro-ref-count {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 4px 13px;
+  border-radius: 100px;
+  background: #1F2328;
+  color: #FFFFFF;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .biolink-theme .intro-skip-hint {
   position: absolute;

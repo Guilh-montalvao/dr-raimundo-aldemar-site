@@ -859,16 +859,23 @@ export function SiteHeader() {
           </SheetTrigger>
           <SheetContent className="mobile-menu" showCloseButton={false}>
             <div className="mobile-menu-top">
-              <SheetTitle>Dr. Raimundo Aldemar</SheetTitle>
+              <SheetTitle>
+                <span className="sr-only">Dr. Raimundo Aldemar</span>
+                <img
+                  src="/media/logo.png"
+                  alt="Dr. Raimundo Aldemar — Otorrinolaringologista"
+                  width="640"
+                  height="213"
+                  style={{ width: 175, height: "auto", display: "block" }}
+                />
+              </SheetTitle>
               <SheetClose asChild>
                 <button aria-label="Fechar menu" className="close-menu">
                   <X />
                 </button>
               </SheetClose>
             </div>
-            <SheetDescription>
-              Médico Otorrinolaringologista · Brasília, DF
-            </SheetDescription>
+            <SheetDescription>Brasília, DF</SheetDescription>
             <nav aria-label="Navegação móvel">
               {navLinks.map((link) => {
                 if (link.action === "booking-modal") {

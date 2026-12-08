@@ -364,13 +364,13 @@ export default function Home() {
           />
           <div className="intro-divider" />
           <div className="intro-subtitle">
-            <span className="intro-crm">
-              Otorrinolaringologista · CRM-DF 20094 · RQE 13936
+            <span className="intro-crm">CRM-DF 20094 · RQE 13936</span>
+            <p className="intro-ref-title">
+              Referência em <span className="serif">cirurgia infantil</span>
+            </p>
+            <span className="intro-ref-sub">
+              Amígdalas e adenoide · +3 mil cirurgias
             </span>
-            <span className="intro-ref-badge">REFERÊNCIA</span>
-            <span className="intro-ref-title">em Cirurgia Infantil</span>
-            <span className="intro-ref-sub">Amígdalas e Adenoide</span>
-            <span className="intro-ref-count">+3 mil cirurgias</span>
           </div>
         </div>
         <span className="intro-skip-hint">

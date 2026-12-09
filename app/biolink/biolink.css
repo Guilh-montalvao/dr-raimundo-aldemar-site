@@ -111,23 +111,34 @@ body:has(.biolink-theme) {
   .biolink-theme .site-intro {
     justify-content: center;
     align-items: flex-end;
-    padding: 0 18px 54px;
+    padding: 0 18px clamp(92px, 13svh, 124px);
   }
   .biolink-theme .intro-bg-photo {
     background-position: 72% top;
   }
   .biolink-theme .intro-bg-shade {
-    background: linear-gradient(0deg, rgba(250, 249, 246, 0.98) 0%, rgba(250, 249, 246, 0.92) 34%, rgba(250, 249, 246, 0.45) 54%, rgba(250, 249, 246, 0) 70%);
+    background: linear-gradient(0deg, rgba(250, 249, 246, 0.98) 0%, rgba(250, 249, 246, 0.92) 40%, rgba(250, 249, 246, 0.45) 60%, rgba(250, 249, 246, 0) 76%);
   }
   .biolink-theme .intro-logo {
     width: clamp(300px, 88vw, 380px);
   }
 }
+.biolink-theme .intro-crm {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  color: #666E76;
+  text-transform: uppercase;
+  margin-top: -12px;
+  opacity: 0;
+  transform: translateY(8px);
+  will-change: opacity, transform;
+}
 .biolink-theme .intro-divider {
-  width: 40px;
+  width: 44px;
   height: 1px;
   background: #D4CFC5;
-  margin: 14px 0 14px;
+  margin: 12px 0 12px;
   transform-origin: center;
   opacity: 0;
   transform: scaleX(0);
@@ -137,36 +148,29 @@ body:has(.biolink-theme) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   color: #1F2328;
   opacity: 0;
   transform: translateY(8px);
   will-change: opacity, transform;
 }
-.biolink-theme .intro-crm {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  font-weight: 500;
-  color: #767E86;
-  text-transform: uppercase;
-}
 .biolink-theme .intro-ref-title {
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 20px;
+  font-size: clamp(23px, 6.2vw, 27px);
   font-weight: 400;
   letter-spacing: -0.03em;
   color: #1F2328;
-  line-height: 1.25;
-  margin: 2px 0 0;
+  line-height: 1.22;
+  margin: 0;
 }
 .biolink-theme .intro-ref-title .serif {
   color: #7A634A;
 }
 .biolink-theme .intro-ref-sub {
-  font-size: 12.5px;
+  font-size: clamp(14px, 3.8vw, 15.5px);
   font-weight: 400;
   letter-spacing: 0.01em;
-  color: #5C646C;
+  color: #4B525A;
   line-height: 1.4;
 }
 .biolink-theme .intro-skip-hint {

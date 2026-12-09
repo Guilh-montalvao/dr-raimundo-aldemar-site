@@ -159,7 +159,7 @@ export default function BiolinkPage() {
             "-=0.35"
           )
           .to(
-            ".intro-subtitle",
+            ".intro-crm, .intro-subtitle",
             { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
             "-=0.35"
           )
@@ -321,9 +321,9 @@ export default function BiolinkPage() {
             width="640"
             height="213"
           />
+          <span className="intro-crm">CRM-DF 20094 · RQE 13936</span>
           <div className="intro-divider" />
           <div className="intro-subtitle">
-            <span className="intro-crm">CRM-DF 20094 · RQE 13936</span>
             <p className="intro-ref-title">
               Referência em <span className="serif">cirurgia infantil</span>
             </p>
